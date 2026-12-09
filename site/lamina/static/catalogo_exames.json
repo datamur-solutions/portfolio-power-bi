@@ -1,0 +1,1293 @@
+{
+ "versao": 1,
+ "tubos": {
+  "edta": {
+   "nome": "EDTA",
+   "tampa": "#7B5EA7",
+   "amostra": "Sangue total"
+  },
+  "citrato": {
+   "nome": "Citrato de sódio",
+   "tampa": "#3A78C2",
+   "amostra": "Plasma citratado"
+  },
+  "fluoreto": {
+   "nome": "Fluoreto",
+   "tampa": "#8C9196",
+   "amostra": "Plasma"
+  },
+  "gel": {
+   "nome": "Gel separador",
+   "tampa": "#E2B43B",
+   "amostra": "Soro"
+  },
+  "seco": {
+   "nome": "Tubo seco",
+   "tampa": "#C2453B",
+   "amostra": "Soro"
+  },
+  "urina": {
+   "nome": "Frasco de urina",
+   "tampa": "#E8D27A",
+   "amostra": "Urina (1º jato desprezado)"
+  },
+  "esteril": {
+   "nome": "Frasco estéril",
+   "tampa": "#F2F0EA",
+   "amostra": "Urina jato médio"
+  },
+  "fezes": {
+   "nome": "Coletor de fezes",
+   "tampa": "#8A6A4A",
+   "amostra": "Fezes"
+  }
+ },
+ "setores": [
+  {
+   "id": "hemato",
+   "nome": "Hematologia",
+   "resumo": "Hemograma, tipagem, reticulócitos, coagulograma e VHS.",
+   "exames": [
+    {
+     "id": "hemograma",
+     "nome": "Hemograma completo",
+     "tubo": "edta",
+     "prazo_min": 40,
+     "parametros": [
+      {
+       "id": "hm",
+       "nome": "Hemácias",
+       "tipo": "numero",
+       "unidade": "milhões/µL",
+       "casas": 2,
+       "ref": {
+        "M": [
+         4.5,
+         5.9
+        ],
+        "F": [
+         4.0,
+         5.2
+        ]
+       },
+       "grupo": "Série vermelha"
+      },
+      {
+       "id": "hb",
+       "nome": "Hemoglobina",
+       "tipo": "numero",
+       "unidade": "g/dL",
+       "casas": 1,
+       "ref": {
+        "M": [
+         13.5,
+         17.5
+        ],
+        "F": [
+         12.0,
+         15.5
+        ]
+       },
+       "critico": [
+        7,
+        20
+       ],
+       "grupo": "Série vermelha"
+      },
+      {
+       "id": "ht",
+       "nome": "Hematócrito",
+       "tipo": "numero",
+       "unidade": "%",
+       "casas": 1,
+       "ref": {
+        "M": [
+         41,
+         53
+        ],
+        "F": [
+         36,
+         46
+        ]
+       },
+       "grupo": "Série vermelha"
+      },
+      {
+       "id": "vcm",
+       "nome": "VCM",
+       "tipo": "calculado",
+       "unidade": "fL",
+       "formula": "ht / hm * 10",
+       "casas": 1,
+       "ref": [
+        80,
+        100
+       ],
+       "grupo": "Série vermelha"
+      },
+      {
+       "id": "hcm",
+       "nome": "HCM",
+       "tipo": "calculado",
+       "unidade": "pg",
+       "formula": "hb / hm * 10",
+       "casas": 1,
+       "ref": [
+        27,
+        33
+       ],
+       "grupo": "Série vermelha"
+      },
+      {
+       "id": "chcm",
+       "nome": "CHCM",
+       "tipo": "calculado",
+       "unidade": "g/dL",
+       "formula": "hb / ht * 100",
+       "casas": 1,
+       "ref": [
+        32,
+        36
+       ],
+       "grupo": "Série vermelha"
+      },
+      {
+       "id": "rdw",
+       "nome": "RDW",
+       "tipo": "numero",
+       "unidade": "%",
+       "casas": 1,
+       "ref": [
+        11.5,
+        14.5
+       ],
+       "grupo": "Série vermelha"
+      },
+      {
+       "id": "leuco",
+       "nome": "Leucócitos totais",
+       "tipo": "numero",
+       "unidade": "/µL",
+       "casas": 0,
+       "ref": [
+        4000,
+        11000
+       ],
+       "critico": [
+        1500,
+        30000
+       ],
+       "grupo": "Série branca"
+      },
+      {
+       "id": "bast_p",
+       "nome": "Bastonetes",
+       "tipo": "numero",
+       "unidade": "%",
+       "casas": 0,
+       "ref": [
+        0,
+        5
+       ],
+       "grupo": "Diferencial"
+      },
+      {
+       "id": "seg_p",
+       "nome": "Segmentados",
+       "tipo": "numero",
+       "unidade": "%",
+       "casas": 0,
+       "ref": [
+        40,
+        75
+       ],
+       "grupo": "Diferencial"
+      },
+      {
+       "id": "eos_p",
+       "nome": "Eosinófilos",
+       "tipo": "numero",
+       "unidade": "%",
+       "casas": 0,
+       "ref": [
+        1,
+        5
+       ],
+       "grupo": "Diferencial"
+      },
+      {
+       "id": "baso_p",
+       "nome": "Basófilos",
+       "tipo": "numero",
+       "unidade": "%",
+       "casas": 0,
+       "ref": [
+        0,
+        2
+       ],
+       "grupo": "Diferencial"
+      },
+      {
+       "id": "linf_p",
+       "nome": "Linfócitos",
+       "tipo": "numero",
+       "unidade": "%",
+       "casas": 0,
+       "ref": [
+        20,
+        45
+       ],
+       "grupo": "Diferencial"
+      },
+      {
+       "id": "mono_p",
+       "nome": "Monócitos",
+       "tipo": "numero",
+       "unidade": "%",
+       "casas": 0,
+       "ref": [
+        2,
+        10
+       ],
+       "grupo": "Diferencial"
+      },
+      {
+       "id": "bast_a",
+       "nome": "Bastonetes (absoluto)",
+       "tipo": "calculado",
+       "unidade": "/µL",
+       "formula": "bast_p * leuco / 100",
+       "casas": 0,
+       "ref": [
+        0,
+        500
+       ],
+       "grupo": "Diferencial absoluto"
+      },
+      {
+       "id": "seg_a",
+       "nome": "Segmentados (absoluto)",
+       "tipo": "calculado",
+       "unidade": "/µL",
+       "formula": "seg_p * leuco / 100",
+       "casas": 0,
+       "ref": [
+        1800,
+        7500
+       ],
+       "grupo": "Diferencial absoluto"
+      },
+      {
+       "id": "eos_a",
+       "nome": "Eosinófilos (absoluto)",
+       "tipo": "calculado",
+       "unidade": "/µL",
+       "formula": "eos_p * leuco / 100",
+       "casas": 0,
+       "ref": [
+        40,
+        500
+       ],
+       "grupo": "Diferencial absoluto"
+      },
+      {
+       "id": "baso_a",
+       "nome": "Basófilos (absoluto)",
+       "tipo": "calculado",
+       "unidade": "/µL",
+       "formula": "baso_p * leuco / 100",
+       "casas": 0,
+       "ref": [
+        0,
+        200
+       ],
+       "grupo": "Diferencial absoluto"
+      },
+      {
+       "id": "linf_a",
+       "nome": "Linfócitos (absoluto)",
+       "tipo": "calculado",
+       "unidade": "/µL",
+       "formula": "linf_p * leuco / 100",
+       "casas": 0,
+       "ref": [
+        1000,
+        4500
+       ],
+       "grupo": "Diferencial absoluto"
+      },
+      {
+       "id": "mono_a",
+       "nome": "Monócitos (absoluto)",
+       "tipo": "calculado",
+       "unidade": "/µL",
+       "formula": "mono_p * leuco / 100",
+       "casas": 0,
+       "ref": [
+        200,
+        1000
+       ],
+       "grupo": "Diferencial absoluto"
+      },
+      {
+       "id": "plaq",
+       "nome": "Plaquetas",
+       "tipo": "numero",
+       "unidade": "/µL",
+       "casas": 0,
+       "ref": [
+        150000,
+        450000
+       ],
+       "critico": [
+        50000,
+        1000000
+       ],
+       "grupo": "Plaquetograma"
+      },
+      {
+       "id": "vpm",
+       "nome": "VPM",
+       "tipo": "numero",
+       "unidade": "fL",
+       "casas": 1,
+       "ref": [
+        7.5,
+        11.5
+       ],
+       "grupo": "Plaquetograma"
+      },
+      {
+       "id": "morfo",
+       "nome": "Morfologia / observações da lâmina",
+       "tipo": "texto",
+       "grupo": "Lâmina"
+      }
+     ],
+     "regras": [
+      {
+       "tipo": "soma",
+       "campos": [
+        "bast_p",
+        "seg_p",
+        "eos_p",
+        "baso_p",
+        "linf_p",
+        "mono_p"
+       ],
+       "total": 100,
+       "mensagem": "O diferencial relativo precisa somar 100%."
+      }
+     ]
+    },
+    {
+     "id": "tipagem",
+     "nome": "Tipagem sanguínea ABO/Rh",
+     "tubo": "edta",
+     "prazo_min": 20,
+     "parametros": [
+      {
+       "id": "metodo",
+       "nome": "Método",
+       "tipo": "opcao",
+       "opcoes": [
+        "Tubo",
+        "Lâmina",
+        "Gel-centrifugação"
+       ]
+      },
+      {
+       "id": "abo",
+       "nome": "Grupo ABO",
+       "tipo": "opcao",
+       "opcoes": [
+        "A",
+        "B",
+        "AB",
+        "O"
+       ]
+      },
+      {
+       "id": "rh",
+       "nome": "Fator Rh (D)",
+       "tipo": "opcao",
+       "opcoes": [
+        "Positivo",
+        "Negativo"
+       ]
+      },
+      {
+       "id": "reversa",
+       "nome": "Prova reversa",
+       "tipo": "opcao",
+       "opcoes": [
+        "Concordante",
+        "Discordante"
+       ],
+       "normal": "Concordante"
+      },
+      {
+       "id": "obs",
+       "nome": "Observações",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "reticulocitos",
+     "nome": "Contagem de reticulócitos",
+     "tubo": "edta",
+     "prazo_min": 30,
+     "parametros": [
+      {
+       "id": "ret_p",
+       "nome": "Reticulócitos",
+       "tipo": "numero",
+       "unidade": "%",
+       "casas": 2,
+       "ref": [
+        0.5,
+        2.0
+       ]
+      },
+      {
+       "id": "hm_ref",
+       "nome": "Hemácias (do hemograma)",
+       "tipo": "numero",
+       "unidade": "milhões/µL",
+       "casas": 2,
+       "dica": "Usado só para o cálculo absoluto"
+      },
+      {
+       "id": "ret_a",
+       "nome": "Reticulócitos (absoluto)",
+       "tipo": "calculado",
+       "unidade": "/µL",
+       "formula": "ret_p / 100 * hm_ref * 1000000",
+       "casas": 0,
+       "ref": [
+        25000,
+        100000
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coagulograma",
+     "nome": "Coagulograma",
+     "tubo": "citrato",
+     "prazo_min": 35,
+     "parametros": [
+      {
+       "id": "tp",
+       "nome": "Tempo de protrombina (TP)",
+       "tipo": "numero",
+       "unidade": "s",
+       "casas": 1,
+       "ref": [
+        10,
+        14
+       ]
+      },
+      {
+       "id": "tp_ativ",
+       "nome": "Atividade de protrombina",
+       "tipo": "numero",
+       "unidade": "%",
+       "casas": 0,
+       "ref": [
+        70,
+        100
+       ]
+      },
+      {
+       "id": "rni",
+       "nome": "RNI",
+       "tipo": "numero",
+       "unidade": "",
+       "casas": 2,
+       "ref": [
+        0.8,
+        1.2
+       ],
+       "critico": [
+        null,
+        5
+       ]
+      },
+      {
+       "id": "ttpa",
+       "nome": "TTPA",
+       "tipo": "numero",
+       "unidade": "s",
+       "casas": 1,
+       "ref": [
+        25,
+        35
+       ]
+      },
+      {
+       "id": "fibri",
+       "nome": "Fibrinogênio",
+       "tipo": "numero",
+       "unidade": "mg/dL",
+       "casas": 0,
+       "ref": [
+        200,
+        400
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vhs",
+     "nome": "VHS",
+     "tubo": "edta",
+     "prazo_min": 60,
+     "parametros": [
+      {
+       "id": "vhs",
+       "nome": "Velocidade de hemossedimentação (1ª hora)",
+       "tipo": "numero",
+       "unidade": "mm/h",
+       "casas": 0,
+       "ref": {
+        "M": [
+         0,
+         15
+        ],
+        "F": [
+         0,
+         20
+        ]
+       }
+      },
+      {
+       "id": "metodo",
+       "nome": "Método",
+       "tipo": "opcao",
+       "opcoes": [
+        "Westergren",
+        "Wintrobe"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bioq",
+   "nome": "Bioquímica",
+   "resumo": "Glicemia, perfil lipídico, função renal e hepática.",
+   "exames": [
+    {
+     "id": "glicemia",
+     "nome": "Glicemia de jejum",
+     "tubo": "fluoreto",
+     "prazo_min": 20,
+     "parametros": [
+      {
+       "id": "glic",
+       "nome": "Glicose",
+       "tipo": "numero",
+       "unidade": "mg/dL",
+       "casas": 0,
+       "ref": [
+        70,
+        99
+       ],
+       "critico": [
+        50,
+        400
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lipidico",
+     "nome": "Perfil lipídico",
+     "tubo": "gel",
+     "prazo_min": 40,
+     "parametros": [
+      {
+       "id": "ct",
+       "nome": "Colesterol total",
+       "tipo": "numero",
+       "unidade": "mg/dL",
+       "casas": 0,
+       "ref": [
+        null,
+        190
+       ]
+      },
+      {
+       "id": "hdl",
+       "nome": "HDL colesterol",
+       "tipo": "numero",
+       "unidade": "mg/dL",
+       "casas": 0,
+       "ref": [
+        40,
+        null
+       ]
+      },
+      {
+       "id": "tg",
+       "nome": "Triglicerídeos",
+       "tipo": "numero",
+       "unidade": "mg/dL",
+       "casas": 0,
+       "ref": [
+        null,
+        150
+       ]
+      },
+      {
+       "id": "ldl",
+       "nome": "LDL colesterol (Friedewald)",
+       "tipo": "calculado",
+       "unidade": "mg/dL",
+       "formula": "ct - hdl - tg / 5",
+       "casas": 0,
+       "ref": [
+        null,
+        130
+       ]
+      },
+      {
+       "id": "nao_hdl",
+       "nome": "Colesterol não-HDL",
+       "tipo": "calculado",
+       "unidade": "mg/dL",
+       "formula": "ct - hdl",
+       "casas": 0,
+       "ref": [
+        null,
+        160
+       ]
+      }
+     ],
+     "regras": [
+      {
+       "tipo": "limite",
+       "campo": "tg",
+       "max": 400,
+       "mensagem": "Com triglicerídeos acima de 400 mg/dL a fórmula de Friedewald não vale: o LDL deve ser dosado direto."
+      }
+     ]
+    },
+    {
+     "id": "renal",
+     "nome": "Função renal",
+     "tubo": "gel",
+     "prazo_min": 30,
+     "parametros": [
+      {
+       "id": "ureia",
+       "nome": "Ureia",
+       "tipo": "numero",
+       "unidade": "mg/dL",
+       "casas": 0,
+       "ref": [
+        15,
+        45
+       ]
+      },
+      {
+       "id": "creat",
+       "nome": "Creatinina",
+       "tipo": "numero",
+       "unidade": "mg/dL",
+       "casas": 2,
+       "ref": {
+        "M": [
+         0.7,
+         1.3
+        ],
+        "F": [
+         0.6,
+         1.1
+        ]
+       }
+      },
+      {
+       "id": "ureia_creat",
+       "nome": "Relação ureia/creatinina",
+       "tipo": "calculado",
+       "unidade": "",
+       "formula": "ureia / creat",
+       "casas": 1,
+       "ref": [
+        10,
+        40
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hepatica",
+     "nome": "Função hepática",
+     "tubo": "gel",
+     "prazo_min": 40,
+     "parametros": [
+      {
+       "id": "tgo",
+       "nome": "TGO (AST)",
+       "tipo": "numero",
+       "unidade": "U/L",
+       "casas": 0,
+       "ref": [
+        5,
+        40
+       ]
+      },
+      {
+       "id": "tgp",
+       "nome": "TGP (ALT)",
+       "tipo": "numero",
+       "unidade": "U/L",
+       "casas": 0,
+       "ref": [
+        7,
+        56
+       ]
+      },
+      {
+       "id": "fa",
+       "nome": "Fosfatase alcalina",
+       "tipo": "numero",
+       "unidade": "U/L",
+       "casas": 0,
+       "ref": [
+        40,
+        130
+       ]
+      },
+      {
+       "id": "ggt",
+       "nome": "Gama-GT",
+       "tipo": "numero",
+       "unidade": "U/L",
+       "casas": 0,
+       "ref": {
+        "M": [
+         8,
+         61
+        ],
+        "F": [
+         5,
+         36
+        ]
+       }
+      },
+      {
+       "id": "bt",
+       "nome": "Bilirrubina total",
+       "tipo": "numero",
+       "unidade": "mg/dL",
+       "casas": 2,
+       "ref": [
+        0.2,
+        1.2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urina",
+   "nome": "Urinálise",
+   "resumo": "EAS: exame físico, químico e sedimentoscopia.",
+   "exames": [
+    {
+     "id": "eas",
+     "nome": "Urina tipo 1 (EAS)",
+     "tubo": "urina",
+     "prazo_min": 30,
+     "parametros": [
+      {
+       "id": "cor",
+       "nome": "Cor",
+       "tipo": "opcao",
+       "opcoes": [
+        "Amarelo claro",
+        "Amarelo citrino",
+        "Amarelo escuro",
+        "Âmbar",
+        "Avermelhada"
+       ],
+       "grupo": "Exame físico"
+      },
+      {
+       "id": "aspecto",
+       "nome": "Aspecto",
+       "tipo": "opcao",
+       "opcoes": [
+        "Límpido",
+        "Ligeiramente turvo",
+        "Turvo"
+       ],
+       "normal": "Límpido",
+       "grupo": "Exame físico"
+      },
+      {
+       "id": "dens",
+       "nome": "Densidade",
+       "tipo": "numero",
+       "unidade": "",
+       "casas": 3,
+       "ref": [
+        1.005,
+        1.03
+       ],
+       "grupo": "Exame físico"
+      },
+      {
+       "id": "ph",
+       "nome": "pH",
+       "tipo": "numero",
+       "unidade": "",
+       "casas": 1,
+       "ref": [
+        5.0,
+        8.0
+       ],
+       "grupo": "Exame físico"
+      },
+      {
+       "id": "prot",
+       "nome": "Proteínas",
+       "tipo": "opcao",
+       "opcoes": [
+        "Negativo",
+        "Traços",
+        "+",
+        "++",
+        "+++"
+       ],
+       "normal": "Negativo",
+       "grupo": "Exame químico"
+      },
+      {
+       "id": "glic",
+       "nome": "Glicose",
+       "tipo": "opcao",
+       "opcoes": [
+        "Negativo",
+        "Traços",
+        "+",
+        "++",
+        "+++"
+       ],
+       "normal": "Negativo",
+       "grupo": "Exame químico"
+      },
+      {
+       "id": "cet",
+       "nome": "Corpos cetônicos",
+       "tipo": "opcao",
+       "opcoes": [
+        "Negativo",
+        "Traços",
+        "+",
+        "++",
+        "+++"
+       ],
+       "normal": "Negativo",
+       "grupo": "Exame químico"
+      },
+      {
+       "id": "sangue",
+       "nome": "Hemoglobina",
+       "tipo": "opcao",
+       "opcoes": [
+        "Negativo",
+        "Traços",
+        "+",
+        "++",
+        "+++"
+       ],
+       "normal": "Negativo",
+       "grupo": "Exame químico"
+      },
+      {
+       "id": "bili",
+       "nome": "Bilirrubina",
+       "tipo": "opcao",
+       "opcoes": [
+        "Negativo",
+        "Traços",
+        "+",
+        "++",
+        "+++"
+       ],
+       "normal": "Negativo",
+       "grupo": "Exame químico"
+      },
+      {
+       "id": "urob",
+       "nome": "Urobilinogênio",
+       "tipo": "opcao",
+       "opcoes": [
+        "Normal",
+        "Aumentado"
+       ],
+       "normal": "Normal",
+       "grupo": "Exame químico"
+      },
+      {
+       "id": "nitr",
+       "nome": "Nitrito",
+       "tipo": "opcao",
+       "opcoes": [
+        "Negativo",
+        "Positivo"
+       ],
+       "normal": "Negativo",
+       "grupo": "Exame químico"
+      },
+      {
+       "id": "leu_c",
+       "nome": "Leucócitos",
+       "tipo": "numero",
+       "unidade": "/campo",
+       "casas": 0,
+       "ref": [
+        0,
+        5
+       ],
+       "grupo": "Sedimentoscopia"
+      },
+      {
+       "id": "hem_c",
+       "nome": "Hemácias",
+       "tipo": "numero",
+       "unidade": "/campo",
+       "casas": 0,
+       "ref": [
+        0,
+        3
+       ],
+       "grupo": "Sedimentoscopia"
+      },
+      {
+       "id": "epit",
+       "nome": "Células epiteliais",
+       "tipo": "opcao",
+       "opcoes": [
+        "Raras",
+        "Algumas",
+        "Numerosas"
+       ],
+       "normal": "Raras",
+       "grupo": "Sedimentoscopia"
+      },
+      {
+       "id": "cil",
+       "nome": "Cilindros",
+       "tipo": "opcao",
+       "opcoes": [
+        "Ausentes",
+        "Hialinos",
+        "Granulosos",
+        "Hemáticos",
+        "Leucocitários"
+       ],
+       "normal": "Ausentes",
+       "grupo": "Sedimentoscopia"
+      },
+      {
+       "id": "bact",
+       "nome": "Bactérias",
+       "tipo": "opcao",
+       "opcoes": [
+        "Ausentes",
+        "Raras",
+        "Moderadas",
+        "Numerosas"
+       ],
+       "normal": "Ausentes",
+       "grupo": "Sedimentoscopia"
+      },
+      {
+       "id": "crist",
+       "nome": "Cristais / outros elementos",
+       "tipo": "texto",
+       "grupo": "Sedimentoscopia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parasito",
+   "nome": "Parasitologia",
+   "resumo": "Exame parasitológico de fezes e métodos.",
+   "exames": [
+    {
+     "id": "epf",
+     "nome": "Parasitológico de fezes (EPF)",
+     "tubo": "fezes",
+     "prazo_min": 50,
+     "parametros": [
+      {
+       "id": "metodo",
+       "nome": "Método",
+       "tipo": "opcao",
+       "opcoes": [
+        "Hoffman (sedimentação espontânea)",
+        "Faust (centrífugo-flutuação)",
+        "Willis (flutuação)",
+        "Baermann-Moraes",
+        "Kato-Katz"
+       ]
+      },
+      {
+       "id": "consist",
+       "nome": "Consistência",
+       "tipo": "opcao",
+       "opcoes": [
+        "Formada",
+        "Pastosa",
+        "Diarreica",
+        "Líquida"
+       ]
+      },
+      {
+       "id": "result",
+       "nome": "Resultado",
+       "tipo": "opcao",
+       "opcoes": [
+        "Negativo",
+        "Positivo"
+       ],
+       "normal": "Negativo"
+      },
+      {
+       "id": "achados",
+       "nome": "Achados",
+       "tipo": "multipla",
+       "opcoes": [
+        "Ascaris lumbricoides (ovos)",
+        "Trichuris trichiura (ovos)",
+        "Ancilostomídeos (ovos)",
+        "Enterobius vermicularis (ovos)",
+        "Strongyloides stercoralis (larvas)",
+        "Schistosoma mansoni (ovos)",
+        "Taenia sp. (ovos)",
+        "Giardia lamblia (cistos)",
+        "Entamoeba histolytica/dispar (cistos)",
+        "Entamoeba coli (cistos)",
+        "Endolimax nana (cistos)"
+       ]
+      },
+      {
+       "id": "obs",
+       "nome": "Observações",
+       "tipo": "texto"
+      }
+     ],
+     "regras": [
+      {
+       "tipo": "coerencia",
+       "se": {
+        "result": "Positivo"
+       },
+       "exige": "achados",
+       "mensagem": "Resultado positivo precisa de ao menos um achado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "micro",
+   "nome": "Microbiologia",
+   "resumo": "Culturas, identificação e antibiograma.",
+   "exames": [
+    {
+     "id": "urocultura",
+     "nome": "Urocultura com antibiograma",
+     "tubo": "esteril",
+     "prazo_min": 60,
+     "parametros": [
+      {
+       "id": "ufc",
+       "nome": "Contagem de colônias",
+       "tipo": "numero",
+       "unidade": "UFC/mL",
+       "casas": 0,
+       "ref": [
+        null,
+        99999
+       ],
+       "dica": "A partir de 100.000 UFC/mL a bacteriúria é considerada significativa"
+      },
+      {
+       "id": "gram",
+       "nome": "Coloração de Gram",
+       "tipo": "opcao",
+       "opcoes": [
+        "Bacilo Gram-negativo",
+        "Coco Gram-positivo",
+        "Sem crescimento"
+       ]
+      },
+      {
+       "id": "micro",
+       "nome": "Microrganismo isolado",
+       "tipo": "opcao",
+       "opcoes": [
+        "Escherichia coli",
+        "Klebsiella pneumoniae",
+        "Proteus mirabilis",
+        "Staphylococcus saprophyticus",
+        "Enterococcus faecalis",
+        "Sem crescimento bacteriano"
+       ]
+      },
+      {
+       "id": "tsa",
+       "nome": "Antibiograma",
+       "tipo": "antibiograma",
+       "opcoes": [
+        "S",
+        "I",
+        "R"
+       ],
+       "antibioticos": [
+        "Ampicilina",
+        "Amoxicilina + clavulanato",
+        "Cefalexina",
+        "Ceftriaxona",
+        "Ciprofloxacino",
+        "Nitrofurantoína",
+        "Sulfametoxazol + trimetoprima",
+        "Gentamicina"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "imuno",
+   "nome": "Imunologia",
+   "resumo": "Sorologias, marcadores e testes imunológicos.",
+   "exames": [
+    {
+     "id": "bhcg",
+     "nome": "Beta-hCG qualitativo",
+     "tubo": "seco",
+     "prazo_min": 20,
+     "parametros": [
+      {
+       "id": "res",
+       "nome": "Resultado",
+       "tipo": "opcao",
+       "opcoes": [
+        "Não reagente",
+        "Reagente"
+       ],
+       "normal": "Não reagente"
+      }
+     ]
+    },
+    {
+     "id": "vdrl",
+     "nome": "VDRL",
+     "tubo": "seco",
+     "prazo_min": 30,
+     "parametros": [
+      {
+       "id": "res",
+       "nome": "Resultado",
+       "tipo": "opcao",
+       "opcoes": [
+        "Não reagente",
+        "Reagente"
+       ],
+       "normal": "Não reagente"
+      },
+      {
+       "id": "titulo",
+       "nome": "Título",
+       "tipo": "opcao",
+       "opcoes": [
+        "—",
+        "1:1",
+        "1:2",
+        "1:4",
+        "1:8",
+        "1:16",
+        "1:32",
+        "1:64"
+       ],
+       "normal": "—"
+      }
+     ]
+    },
+    {
+     "id": "inflamatorios",
+     "nome": "Marcadores inflamatórios",
+     "tubo": "seco",
+     "prazo_min": 35,
+     "parametros": [
+      {
+       "id": "pcr",
+       "nome": "Proteína C reativa",
+       "tipo": "numero",
+       "unidade": "mg/L",
+       "casas": 1,
+       "ref": [
+        null,
+        5
+       ]
+      },
+      {
+       "id": "fr",
+       "nome": "Fator reumatoide",
+       "tipo": "numero",
+       "unidade": "UI/mL",
+       "casas": 0,
+       "ref": [
+        null,
+        14
+       ]
+      },
+      {
+       "id": "aslo",
+       "nome": "ASLO",
+       "tipo": "numero",
+       "unidade": "UI/mL",
+       "casas": 0,
+       "ref": [
+        null,
+        200
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dengue",
+     "nome": "Dengue NS1 (teste rápido)",
+     "tubo": "seco",
+     "prazo_min": 20,
+     "parametros": [
+      {
+       "id": "res",
+       "nome": "Resultado",
+       "tipo": "opcao",
+       "opcoes": [
+        "Não reagente",
+        "Reagente"
+       ],
+       "normal": "Não reagente"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
