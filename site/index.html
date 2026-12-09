@@ -214,6 +214,10 @@
   .vposter { position: relative; cursor: pointer; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.12); }
   .vposter img { width: 100%; display: block; }
   .vposter .tag { position: absolute; left: 14px; bottom: 14px; background: rgba(6,19,43,.85); color: #fff; font: 600 13px Montserrat, sans-serif; padding: 8px 12px; border-radius: 8px; }
+  .feature.lamina { background: radial-gradient(600px 400px at 100% 0%, rgba(44,122,114,.5), transparent 60%), linear-gradient(150deg, #0A2321, #0F3634); }
+  .feature.lamina .kicker { color: #7FD1C4; }
+  .feature.lamina .btn.blue { background: #1D8A7E; }
+  .feature.lamina .btn.blue:hover { background: #167468; }
   .feature .vbox { display: flex; align-items: center; padding: 40px 40px 40px 0; }
   .feature .vbox .gal { background: transparent; padding: 0; width: 100%; }
   .gal .main .tag { position: absolute; left: 12px; bottom: 12px; background: rgba(6,19,43,.85); color: #fff; font: 600 12.5px Montserrat, sans-serif; padding: 7px 11px; border-radius: 8px; }
@@ -259,6 +263,7 @@
       <a href="#servicos">Serviços</a>
       <a href="#portfolio">Portfólio</a>
       <a href="#central">Central de Campanhas</a>
+      <a href="#lamina">Lâmina</a>
       <a href="#como-trabalho">Como trabalho</a>
       <a href="#downloads">Downloads</a>
     </nav>
@@ -371,6 +376,26 @@
         </div>
       </div>
       <div class="vbox"><div class="vposter" data-video="assets/videos/robo-apuracao-demo.mp4" data-title="Robô de apuração · antes e depois"><img src="assets/videos/robo-apuracao-demo-capa.jpg" alt="Robô de apuração rodando: log da rodada e consulta no banco de dados" loading="lazy"><span class="tag">▶ Antes e depois · 2 min</span></div></div>
+    </div>
+    <div class="feature lamina" id="lamina" style="margin-top:28px">
+      <div class="txt">
+        <span class="kicker">App para faculdade · área da saúde</span>
+        <h3>Lâmina</h3>
+        <p>Laboratório-escola de análises clínicas sem papel: o aluno cadastra o paciente, registra a coleta, lança os resultados e o preceptor confere e libera o laudo, tudo pelo celular.</p>
+        <ul class="gains">
+          <li>Fluxo de laboratório de verdade: recepção, coleta com etiqueta, análise, conferência e laudo.</li>
+          <li>16 exames em 6 setores, com cálculos automáticos e valores fora da referência sinalizados.</li>
+          <li>Rodízio semanal do paciente e exames da semana definidos pelo preceptor.</li>
+          <li>Feito para o celular e instalável na tela inicial, sem passar por loja de aplicativos.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>JavaScript</span><span>PWA</span><span>Login com e-mail</span></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+          <a class="btn blue" href="https://datamur-solutions.github.io/lamina/" target="_blank" rel="noopener">Testar a demonstração</a>
+          <a class="btn ghost-light" href="https://github.com/datamur-solutions/lamina" target="_blank" rel="noopener">Código no GitHub</a>
+          <a class="btn ghost-light" href="#contato">Quero um app assim</a>
+        </div>
+      </div>
+      <div class="vbox"><div class="gal dark" id="gal-lamina"></div></div>
     </div>
     <h3 class="subhead">Painéis de Power BI</h3>
     <div class="projects" id="projects"></div>
@@ -499,7 +524,21 @@ const CENTRAL = {
     ["assets/telas/central/10-portal-parceira.jpg", "Portal da empresa parceira"]
   ]
 };
-const GAL = [...PROJETOS, CENTRAL], IC = PROJETOS.length;
+const LAMINA = {
+  titulo: "Lâmina · laboratório-escola",
+  telas: [
+    ["assets/telas/lamina/01-celular.jpg", "Feito para o celular: painel, análise e laudo"],
+    ["assets/telas/lamina/02-painel.jpg", "Painel do laboratório e esteira do dia"],
+    ["assets/telas/lamina/03-bancada.jpg", "Lançamento do hemograma com régua de referência"],
+    ["assets/telas/lamina/04-laudo.jpg", "Laudo didático com valores alterados sinalizados"],
+    ["assets/telas/lamina/05-atendimento.jpg", "Atendimento: exames, etiquetas e linha do tempo"],
+    ["assets/telas/lamina/06-conferencia.jpg", "Conferência do preceptor"],
+    ["assets/telas/lamina/07-estagio.jpg", "Semana do estágio, exames liberados e grupos"],
+    ["assets/telas/lamina/08-biblioteca.jpg", "Biblioteca: tubos e valores de referência"],
+    ["assets/telas/lamina/09-entrar.jpg", "Login com confirmação de e-mail"]
+  ]
+};
+const GAL = [...PROJETOS, CENTRAL, LAMINA], IC = PROJETOS.length;
 const GH = "https://github.com/datamur-solutions/portfolio-power-bi/tree/main/projetos/";
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -529,6 +568,10 @@ document.getElementById("projects").innerHTML = PROJETOS.map((p, i) => `
 document.getElementById("gal-central").innerHTML = `
   <div class="main" data-p="${IC}" data-i="0"><img src="${CENTRAL.telas[0][0]}" alt="${esc(CENTRAL.telas[0][1])}" loading="lazy"><span class="tag">${CENTRAL.telas.length} telas · vídeo legendado</span><span class="zoom">Ampliar</span></div>
   <div class="thumbs">${CENTRAL.telas.map((t, k) => `<button class="${k ? "" : "on"}" data-p="${IC}" data-i="${k}" aria-label="${esc(t[1])}"><img src="${t[0]}" alt="" loading="lazy"></button>`).join("")}</div>`;
+
+document.getElementById("gal-lamina").innerHTML = `
+  <div class="main" data-p="${IC + 1}" data-i="0"><img src="${LAMINA.telas[0][0]}" alt="${esc(LAMINA.telas[0][1])}" loading="lazy"><span class="tag">${LAMINA.telas.length} telas · celular e notebook</span><span class="zoom">Ampliar</span></div>
+  <div class="thumbs">${LAMINA.telas.map((t, k) => `<button class="${k ? "" : "on"}" data-p="${IC + 1}" data-i="${k}" aria-label="${esc(t[1])}"><img src="${t[0]}" alt="" loading="lazy"></button>`).join("")}</div>`;
 
 // troca de miniatura
 document.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("click", () => {
