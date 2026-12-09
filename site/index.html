@@ -390,7 +390,8 @@
         </ul>
         <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>JavaScript</span><span>PWA</span><span>Login com e-mail</span></div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
-          <a class="btn blue" href="lamina/" target="_blank" rel="noopener">Testar a demonstração</a>
+          <button class="btn blue" data-video="assets/videos/laboratorio-escola-demo.mp4" data-title="Ficha de cadastro · laboratório-escola · vídeo">▶ Assistir ao vídeo</button>
+          <a class="btn ghost-light" href="lamina/" target="_blank" rel="noopener">Testar a demonstração</a>
           <a class="btn ghost-light" href="#contato">Quero um app assim</a>
         </div>
       </div>
@@ -524,7 +525,7 @@ const CENTRAL = {
   ]
 };
 const LAMINA = {
-  titulo: "Ficha de cadastro · laboratório-escola",
+  titulo: "Ficha de cadastro · laboratório-escola", video: "assets/videos/laboratorio-escola-demo.mp4",
   telas: [
     ["assets/telas/lamina/01-celular.jpg", "Feito para o celular: painel, análise e laudo"],
     ["assets/telas/lamina/02-painel.jpg", "Painel do laboratório e esteira do dia"],
@@ -569,7 +570,7 @@ document.getElementById("gal-central").innerHTML = `
   <div class="thumbs">${CENTRAL.telas.map((t, k) => `<button class="${k ? "" : "on"}" data-p="${IC}" data-i="${k}" aria-label="${esc(t[1])}"><img src="${t[0]}" alt="" loading="lazy"></button>`).join("")}</div>`;
 
 document.getElementById("gal-lamina").innerHTML = `
-  <div class="main" data-p="${IC + 1}" data-i="0"><img src="${LAMINA.telas[0][0]}" alt="${esc(LAMINA.telas[0][1])}" loading="lazy"><span class="tag">${LAMINA.telas.length} telas · celular e notebook</span><span class="zoom">Ampliar</span></div>
+  <div class="main" data-p="${IC + 1}" data-i="0"><img src="${LAMINA.telas[0][0]}" alt="${esc(LAMINA.telas[0][1])}" loading="lazy"><span class="tag">${LAMINA.telas.length} telas · vídeo legendado</span><span class="zoom">Ampliar</span></div>
   <div class="thumbs">${LAMINA.telas.map((t, k) => `<button class="${k ? "" : "on"}" data-p="${IC + 1}" data-i="${k}" aria-label="${esc(t[1])}"><img src="${t[0]}" alt="" loading="lazy"></button>`).join("")}</div>`;
 
 // troca de miniatura
