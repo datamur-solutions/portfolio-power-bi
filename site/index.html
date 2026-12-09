@@ -214,6 +214,10 @@
   .vposter img { width: 100%; display: block; }
   .vposter .tag { position: absolute; left: 14px; bottom: 14px; background: rgba(6,19,43,.85); color: #fff; font: 600 13px Montserrat, sans-serif; padding: 8px 12px; border-radius: 8px; }
   .feature .vbox { display: flex; align-items: center; padding: 40px 40px 40px 0; }
+  .feature .vbox .gal { background: transparent; padding: 0; width: 100%; }
+  .gal .main .tag { position: absolute; left: 12px; bottom: 12px; background: rgba(6,19,43,.85); color: #fff; font: 600 12.5px Montserrat, sans-serif; padding: 7px 11px; border-radius: 8px; }
+  dialog.lb figcaption { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  dialog.lb figcaption .btn { padding: 10px 16px; font-size: 13.5px; }
   dialog.det .box { background: #fff; border-radius: 22px; padding: 36px 40px 38px; color: var(--text); }
   dialog.det h3 { font-size: 30px; margin: 8px 0 12px; }
   dialog.det table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 18px 0 6px; }
@@ -342,7 +346,8 @@
         <ul class="gains">
           <li>Dois portais no mesmo backend: o interno e o das parceiras de atendimento.</li>
           <li>Fluxo com dono em cada etapa: cadastro, validação, liberação, go-live e encerramento.</li>
-          <li>Robô que apura funil e matrículas por campanha × parceira de hora em hora.</li>
+          <li>Robô que apura 100% das campanhas sozinho: conecta aos bancos de dados de hora em hora, calcula o funil e as matrículas e avisa a equipe por e-mail.</li>
+          <li>Dashboard de apuração com leituras automáticas: quanto falta para a meta e onde o funil perde.</li>
         </ul>
         <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>SQL analítico</span><span>Docker</span><span>JavaScript</span></div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
@@ -351,13 +356,7 @@
           <a class="btn ghost-light" href="https://github.com/datamur-solutions/central-campanhas" target="_blank" rel="noopener">Código no GitHub</a>
         </div>
       </div>
-      <div class="vbox">
-        <div class="vposter" data-video="assets/videos/central-campanhas-demo.mp4" data-title="Central de Campanhas · demonstração em vídeo" role="button" tabindex="0" aria-label="Assistir ao vídeo da Central de Campanhas">
-          <img src="assets/videos/central-campanhas-demo-capa.jpg" alt="Tela da Central de Campanhas">
-          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="tag">▶ Vídeo legendado · 1 min</span>
-        </div>
-      </div>
+      <div class="vbox"><div class="gal dark" id="gal-central"></div></div>
     </div>
   </div>
 </section>
@@ -417,7 +416,7 @@
   </div>
 </footer>
 
-<dialog class="lb" id="lb"><button class="x" aria-label="Fechar">×</button><button class="nav-lb prev" aria-label="Anterior">‹</button><button class="nav-lb next" aria-label="Próxima">›</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
+<dialog class="lb" id="lb"><button class="x" aria-label="Fechar">×</button><button class="nav-lb prev" aria-label="Anterior">‹</button><button class="nav-lb next" aria-label="Próxima">›</button><figure><img alt=""><figcaption><span></span></figcaption></figure></dialog>
 <dialog class="lb vd" id="vd"><button class="x" aria-label="Fechar">×</button><video controls playsinline preload="none"></video><p></p></dialog>
 <dialog class="det" id="det"><button class="x" aria-label="Fechar">×</button><div class="box"></div></dialog>
 
@@ -469,6 +468,22 @@ const PROJETOS = [
     tecnico: ["Orçado e ano anterior nos mesmos meses do realizado", "Ponte de resultado e cores condicionais em DAX", "Layout 1920 × 1080 com navegação por abas"]
   }
 ];
+const CENTRAL = {
+  titulo: "Central de Campanhas", video: "assets/videos/central-campanhas-demo.mp4",
+  telas: [
+    ["assets/telas/central/03-apuracao-robo.jpg", "Dashboard de apuração: números calculados pelo robô"],
+    ["assets/telas/central/04-funil.jpg", "Funil por campanha e por parceira"],
+    ["assets/telas/central/05-leituras-e-serie.jpg", "Leituras automáticas e resultado dia a dia"],
+    ["assets/telas/central/06-tabulacoes.jpg", "Tabulações: por que o cliente não comprou"],
+    ["assets/telas/central/07-campanhas-apuradas.jpg", "Campanhas apuradas e pendências do robô"],
+    ["assets/telas/central/01-visao-geral.jpg", "Visão geral: o que precisa de decisão"],
+    ["assets/telas/central/02-ficha-campanha.jpg", "Ficha da campanha e etapa do fluxo"],
+    ["assets/telas/central/08-historico.jpg", "Histórico: resultado e prazos"],
+    ["assets/telas/central/09-leitura-automatica.jpg", "Leitura automática de cada campanha"],
+    ["assets/telas/central/10-portal-parceira.jpg", "Portal da empresa parceira"]
+  ]
+};
+const GAL = [...PROJETOS, CENTRAL], IC = PROJETOS.length;
 const GH = "https://github.com/datamur-solutions/portfolio-power-bi/tree/main/projetos/";
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -495,20 +510,26 @@ document.getElementById("projects").innerHTML = PROJETOS.map((p, i) => `
     </div>
   </article>`).join("");
 
+document.getElementById("gal-central").innerHTML = `
+  <div class="main" data-p="${IC}" data-i="0"><img src="${CENTRAL.telas[0][0]}" alt="${esc(CENTRAL.telas[0][1])}" loading="lazy"><span class="tag">${CENTRAL.telas.length} telas · vídeo legendado</span><span class="zoom">Ampliar</span></div>
+  <div class="thumbs">${CENTRAL.telas.map((t, k) => `<button class="${k ? "" : "on"}" data-p="${IC}" data-i="${k}" aria-label="${esc(t[1])}"><img src="${t[0]}" alt="" loading="lazy"></button>`).join("")}</div>`;
+
 // troca de miniatura
 document.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("click", () => {
-  const p = PROJETOS[b.dataset.p], t = p.telas[b.dataset.i], main = b.closest(".gal").querySelector(".main");
+  const p = GAL[b.dataset.p], t = p.telas[b.dataset.i], main = b.closest(".gal").querySelector(".main");
   main.dataset.i = b.dataset.i; main.querySelector("img").src = t[0];
   b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
 }));
 
 // ampliar (lightbox)
 const lb = document.getElementById("lb"); let cur = [0, 0];
-function show() { const p = PROJETOS[cur[0]], t = p.telas[cur[1]]; lb.querySelector("img").src = t[0]; lb.querySelector("figcaption").textContent = `${p.titulo} · ${t[1]}`;
+function show() { const p = GAL[cur[0]], t = p.telas[cur[1]]; lb.querySelector("img").src = t[0];
+  lb.querySelector("figcaption").innerHTML = `<span>${esc(p.titulo)} · ${esc(t[1])} <small style="opacity:.6">(${cur[1] + 1}/${p.telas.length})</small></span>` +
+    (p.video ? `<button class="btn blue" data-video="${p.video}" data-title="${esc(p.titulo)} · vídeo">▶ Ver o vídeo</button>` : "");
   lb.querySelectorAll(".nav-lb").forEach(n => n.style.display = p.telas.length > 1 ? "" : "none"); }
 document.querySelectorAll(".gal .main").forEach(m => m.addEventListener("click", () => { cur = [+m.dataset.p, +m.dataset.i]; show(); lb.showModal(); }));
-lb.querySelector(".prev").onclick = () => { const n = PROJETOS[cur[0]].telas.length; cur[1] = (cur[1] - 1 + n) % n; show(); };
-lb.querySelector(".next").onclick = () => { const n = PROJETOS[cur[0]].telas.length; cur[1] = (cur[1] + 1) % n; show(); };
+lb.querySelector(".prev").onclick = () => { const n = GAL[cur[0]].telas.length; cur[1] = (cur[1] - 1 + n) % n; show(); };
+lb.querySelector(".next").onclick = () => { const n = GAL[cur[0]].telas.length; cur[1] = (cur[1] + 1) % n; show(); };
 
 // detalhes das análises
 const det = document.getElementById("det");
@@ -523,13 +544,13 @@ document.querySelectorAll("[data-det]").forEach(b => b.addEventListener("click",
 // vídeos
 const vd = document.getElementById("vd"), vv = vd.querySelector("video");
 document.addEventListener("click", e => { const t = e.target.closest("[data-video]"); if (!t) return; e.preventDefault(); e.stopPropagation();
-  vv.src = t.dataset.video; vd.querySelector("p").textContent = t.dataset.title || ""; vd.showModal(); vv.play().catch(() => {}); }, true);
-document.querySelectorAll(".vposter").forEach(v => v.addEventListener("keydown", e => { if (e.key === "Enter") v.click(); }));
+  if (lb.open) lb.close(); vv.src = t.dataset.video; vd.querySelector("p").textContent = t.dataset.title || ""; vd.showModal(); vv.play().catch(() => {}); }, true);
+lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") lb.querySelector(".prev").click(); if (e.key === "ArrowRight") lb.querySelector(".next").click(); });
 vd.addEventListener("close", () => vv.pause());
 document.querySelectorAll("dialog").forEach(d => { d.querySelector(".x").onclick = () => d.close(); d.addEventListener("click", e => { if (e.target === d) d.close(); }); });
 
 // carrossel do topo: primeira tela de cada projeto + Central de Campanhas
-const slides = PROJETOS.map(p => p.telas[p.telas.length > 1 ? 1 : 0][0]).concat(["assets/central-portal-interno.png"]);
+const slides = PROJETOS.map(p => p.telas[p.telas.length > 1 ? 1 : 0][0]).concat(["assets/telas/central/03-apuracao-robo.jpg"]);
 const view = document.getElementById("hero-view"), dots = document.getElementById("hero-dots");
 view.innerHTML = slides.map((s, k) => `<img src="${s}" alt="" class="${k ? "" : "on"}">`).join("");
 dots.innerHTML = slides.map((s, k) => `<button class="${k ? "" : "on"}" aria-label="Tela ${k + 1}"></button>`).join("");
