@@ -127,7 +127,7 @@
       return { ok: true, email };
     }],
     ["POST", /^\/api\/auth\/reenviar$/, () => ({ ok: true })],
-    ["POST", /^\/api\/auth\/sair$/, () => { banco.sessao = null; return { ok: true }; }],
+    ["POST", /^\/api\/auth\/sair$/, () => { banco.sessao = null; salvar(); return { ok: true }; }],
     ["GET", /^\/api\/eu$/, () => {
       const u = eu();
       return { id: u.id, nome: u.nome, email: u.email, perfil: u.perfil, turma: u.turma, grupo: grupos().find(g => g.membros.some(m => m.id === u.id)) || null };
