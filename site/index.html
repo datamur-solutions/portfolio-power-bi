@@ -47,7 +47,7 @@
   .btn svg { width: 17px; height: 17px; flex: none; }
   .btn.blue { background: var(--royal); color: #fff; box-shadow: 0 10px 24px -10px rgba(11, 79, 179, .7); }
   .btn.blue:hover { background: #0A46A0; }
-  .btn.ghost-light { border-color: rgba(255,255,255,.35); color: #fff; }
+  .btn.ghost-light { border-color: rgba(255,255,255,.35); color: #fff; background: transparent; }
   .btn.ghost-light:hover { background: rgba(255,255,255,.08); }
   .btn.outline { border-color: var(--line); color: var(--ink); background: #fff; }
   .btn.outline:hover { border-color: var(--royal); color: var(--royal); }
@@ -152,7 +152,8 @@
   .info .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 
   /* central de campanhas */
-  .feature { position: relative; overflow: hidden; border-radius: 28px; color: #C9D6EE; display: grid; grid-template-columns: 1fr 1.1fr;
+  .subhead { font-size: 22px; font-weight: 800; margin: 56px 0 22px; }
+  .feature { scroll-margin-top: 96px; position: relative; overflow: hidden; border-radius: 28px; color: #C9D6EE; display: grid; grid-template-columns: 1fr 1.1fr;
              background: radial-gradient(600px 400px at 100% 0%, rgba(47,111,235,.35), transparent 60%), linear-gradient(150deg, var(--navy-deep), var(--navy)); box-shadow: var(--shadow); }
   .feature .txt { padding: 56px 50px; display: flex; flex-direction: column; gap: 18px; }
   .feature .kicker { color: var(--sky); }
@@ -276,7 +277,7 @@
       <div class="ctas">
         <a class="btn blue" href="#portfolio">Ver portfólio
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-        <a class="btn ghost-light" href="mailto:murillomateus@gmail.com?subject=Proposta%20DataMur%20Solutions">Solicitar proposta</a>
+        <button class="btn ghost-light" data-video="assets/videos/central-campanhas-demo.mp4" data-title="Central de Campanhas · robô de apuração em ação">▶ Ver o robô em ação</button>
       </div>
       <div class="proof">
         <div><b>5</b><span>projetos no portfólio</span></div>
@@ -328,19 +329,12 @@
   <div class="wrap">
     <div class="head">
       <span class="kicker">Portfólio</span>
-      <h2>Painéis construídos para decisões reais.</h2>
+      <h2>Projetos construídos para decisões reais.</h2>
       <p>Projetos reconstruídos com marcas e números fictícios, mantendo a estrutura, as regras de negócio e as análises do trabalho original.</p>
     </div>
-    <div class="projects" id="projects"></div>
-  </div>
-</section>
-
-<!-- ================= CENTRAL DE CAMPANHAS ================= -->
-<section class="block" id="central">
-  <div class="wrap">
-    <div class="feature">
+    <div class="feature" id="central">
       <div class="txt">
-        <span class="kicker">Aplicação web</span>
+        <span class="kicker">Projeto em destaque</span>
         <h3>Central de Campanhas</h3>
         <p>Plataforma de governança de campanhas comerciais de contact center, do cadastro ao encerramento, com apuração automática de resultados.</p>
         <ul class="gains">
@@ -358,6 +352,8 @@
       </div>
       <div class="vbox"><div class="gal dark" id="gal-central"></div></div>
     </div>
+    <h3 class="subhead">Painéis de Power BI</h3>
+    <div class="projects" id="projects"></div>
   </div>
 </section>
 
@@ -550,7 +546,7 @@ vd.addEventListener("close", () => vv.pause());
 document.querySelectorAll("dialog").forEach(d => { d.querySelector(".x").onclick = () => d.close(); d.addEventListener("click", e => { if (e.target === d) d.close(); }); });
 
 // carrossel do topo: primeira tela de cada projeto + Central de Campanhas
-const slides = PROJETOS.map(p => p.telas[p.telas.length > 1 ? 1 : 0][0]).concat(["assets/telas/central/03-apuracao-robo.jpg"]);
+const slides = ["assets/telas/central/03-apuracao-robo.jpg"].concat(PROJETOS.map(p => p.telas[p.telas.length > 1 ? 1 : 0][0]));
 const view = document.getElementById("hero-view"), dots = document.getElementById("hero-dots");
 view.innerHTML = slides.map((s, k) => `<img src="${s}" alt="" class="${k ? "" : "on"}">`).join("");
 dots.innerHTML = slides.map((s, k) => `<button class="${k ? "" : "on"}" aria-label="Tela ${k + 1}"></button>`).join("");
