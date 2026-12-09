@@ -267,12 +267,12 @@ function formPaciente() {
           <small>Define a faixa de referência.</small></div>
       </div>
       <label class="campo"><span>Observações da recepção</span><textarea class="entrada" name="observacoes" placeholder="Ex.: em uso de anticoncepcional, jejum de 10 h"></textarea></label>
-      <button class="btn primario bloco" type="submit">Salvar paciente</button>
+      <button class="btn primario bloco" type="submit">Salvar ficha</button>
     </form>`;
 }
 
 function novoPaciente(depois) {
-  const corpo = abrirFolha("Novo paciente", formPaciente());
+  const corpo = abrirFolha("Ficha de cadastro do paciente", formPaciente());
   corpo.querySelector("form").onsubmit = async e => {
     e.preventDefault();
     const dados = Object.fromEntries(new FormData(e.target));
