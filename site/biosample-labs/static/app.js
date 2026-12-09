@@ -819,7 +819,7 @@ function telaMais() {
   conteudo.innerHTML = `
     <div class="cartao pad" style="display:flex;gap:14px;align-items:center;margin-bottom:18px">
       <span class="avatar" style="width:52px;height:52px;font-size:18px">${iniciais(eu.nome)}</span>
-      <div><b style="font-size:17px">${esc(eu.nome)}</b><div style="color:var(--suave);font-size:14px">${esc(eu.email)}</div><small style="color:var(--apagado)">${supervisor() ? "Biomédico responsável" : esc(eu.faculdade || "Estagiário")}</small></div>
+      <div style="min-width:0"><b style="font-size:17px">${esc(eu.nome)}</b><div style="color:var(--suave);font-size:14px;overflow-wrap:anywhere">${esc(eu.email)}</div><small style="color:var(--apagado)">${supervisor() ? "Biomédico responsável" : esc(eu.faculdade || "Estagiário")}</small></div>
     </div>
     <div class="lista">
       ${supervisor() ? link("#/conferencia", icone("conferencia"), "Conferência de laudos") : ""}
