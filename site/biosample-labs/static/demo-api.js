@@ -3,8 +3,8 @@
 // quem está testando e podem ser restaurados a qualquer momento.
 
 (function () {
-  const CHAVE = "lamina-demo-v1";
-  const SENHA = "lamina2026";
+  const CHAVE = "biosample-demo-v1";
+  const SENHA = "biosample2026";
   const fetchOriginal = window.fetch.bind(window);
   let banco = null;
   let catalogo = null;
@@ -67,7 +67,7 @@
     return banco.grupos.map(g => {
       const membros = banco.grupo_membros.filter(m => m.grupo_id === g.id).sort((a, b) => a.ordem - b.ordem)
         .map((m, i, todos) => ({ id: m.usuario_id, nome: usuario(m.usuario_id).nome, papel: i === (s - 1) % todos.length ? "PACIENTE" : "ANALISTA" }));
-      return { id: g.id, nome: g.nome, turma: g.turma, membros };
+      return { id: g.id, nome: g.nome, faculdade: g.faculdade, membros };
     });
   }
 
@@ -123,21 +123,21 @@
       if ((c.senha || "").length < 8 || !/\d/.test(c.senha) || !/[a-z]/i.test(c.senha)) throw erro(400, "A senha precisa de 8 caracteres, com letras e números.");
       if (banco.usuarios.some(u => u.email === email && u.confirmado !== false)) throw erro(409, "Já existe uma conta com este e-mail. Use “Entrar”.");
       banco.usuarios = banco.usuarios.filter(u => u.email !== email);
-      banco.usuarios.push({ id: proximoId("usuarios"), nome: c.nome.trim(), email, perfil: "ALUNO", turma: c.turma || null, confirmado: false, senha: c.senha });
+      banco.usuarios.push({ id: proximoId("usuarios"), nome: c.nome.trim(), email, perfil: "ESTAGIARIO", faculdade: c.faculdade || null, confirmado: false, senha: c.senha });
       return { ok: true, email };
     }],
     ["POST", /^\/api\/auth\/reenviar$/, () => ({ ok: true })],
     ["POST", /^\/api\/auth\/sair$/, () => { banco.sessao = null; salvar(); return { ok: true }; }],
     ["GET", /^\/api\/eu$/, () => {
       const u = eu();
-      return { id: u.id, nome: u.nome, email: u.email, perfil: u.perfil, turma: u.turma, grupo: grupos().find(g => g.membros.some(m => m.id === u.id)) || null };
+      return { id: u.id, nome: u.nome, email: u.email, perfil: u.perfil, faculdade: u.faculdade, grupo: grupos().find(g => g.membros.some(m => m.id === u.id)) || null };
     }],
     ["GET", /^\/api\/catalogo$/, () => (eu(), catalogo)],
-    ["GET", /^\/api\/estagio$/, () => (eu(), { inicio: config("inicio_estagio"), semana: semana(), exames_semana: config("exames_semana", []), recado: config("recado_preceptor", "") })],
+    ["GET", /^\/api\/estagio$/, () => (eu(), { inicio: config("inicio_estagio"), semana: semana(), exames_semana: config("exames_semana", []), recado: config("recado_supervisor", "") })],
     ["PUT", /^\/api\/estagio$/, (_, c) => {
-      if (eu().perfil !== "PRECEPTOR") throw erro(403, "Só o preceptor pode fazer isso.");
+      if (eu().perfil !== "SUPERVISOR") throw erro(403, "Só o biomédico responsável pode fazer isso.");
       const grava = (chave, valor) => { banco.configuracao = banco.configuracao.filter(x => x.chave !== chave).concat({ chave, valor }); };
-      grava("inicio_estagio", c.inicio); grava("exames_semana", c.exames_semana || []); grava("recado_preceptor", c.recado || "");
+      grava("inicio_estagio", c.inicio); grava("exames_semana", c.exames_semana || []); grava("recado_supervisor", c.recado || "");
       return { inicio: c.inicio, semana: semana(), exames_semana: c.exames_semana || [], recado: c.recado || "" };
     }],
     ["GET", /^\/api\/grupos$/, () => (eu(), grupos())],
@@ -147,7 +147,7 @@
       const membros = (c.emails || []).map(e => banco.usuarios.find(x => x.email === e.toLowerCase()));
       if (membros.some(m => !m)) throw erro(400, "Algum e-mail não tem conta confirmada.");
       const id = proximoId("grupos");
-      banco.grupos.push({ id, nome: c.nome.trim(), turma: c.turma || null, criado_por: u.id, criado_em: agora() });
+      banco.grupos.push({ id, nome: c.nome.trim(), faculdade: c.faculdade || null, criado_por: u.id, criado_em: agora() });
       [u, ...membros.filter(m => m.id !== u.id)].forEach((m, ordem) => banco.grupo_membros.push({ grupo_id: id, usuario_id: m.id, ordem }));
       return { id };
     }],
@@ -181,7 +181,7 @@
                  protocolo: a.protocolo, paciente: banco.pacientes.find(p => p.id === a.paciente_id).nome };
       });
       return { pacientes: banco.pacientes.filter(p => !p.arquivado).length, atendimentos: at.length, laudos: conta("LIBERADO"),
-               em_andamento: at.length - conta("LIBERADO"), aguardando_preceptor: conta("EM_CONFERENCIA"),
+               em_andamento: at.length - conta("LIBERADO"), aguardando_supervisor: conta("EM_CONFERENCIA"),
                esteira: ["SOLICITADO", "COLETADO", "EM_ANALISE", "EM_CONFERENCIA", "LIBERADO"].map(s => ({ status: s, total: conta(s) })), recentes };
     }],
     ["GET", /^\/api\/atendimentos$/, q => (eu(), listarAtendimentos(q))],
@@ -215,19 +215,19 @@
     }],
     ["POST", /^\/api\/atendimentos\/(\d+)\/enviar$/, (_, __, [id]) => {
       const a = mudar(+id, ["EM_ANALISE"], "O atendimento não está na bancada.");
-      if (banco.atendimento_exames.some(e => e.atendimento_id === a.id && !e.concluido)) throw erro(409, "Conclua todos os exames antes de enviar ao preceptor.");
+      if (banco.atendimento_exames.some(e => e.atendimento_id === a.id && !e.concluido)) throw erro(409, "Conclua todos os exames antes de enviar para conferência.");
       Object.assign(a, { status: "EM_CONFERENCIA", enviado_em: agora() });
-      evento(a.id, "EM_CONFERENCIA", "Enviado para conferência do preceptor"); return { ok: true };
+      evento(a.id, "EM_CONFERENCIA", "Enviado para conferência do biomédico responsável"); return { ok: true };
     }],
     ["POST", /^\/api\/atendimentos\/(\d+)\/conferencia$/, (_, c, [id]) => {
-      if (eu().perfil !== "PRECEPTOR") throw erro(403, "Só o preceptor pode fazer isso.");
+      if (eu().perfil !== "SUPERVISOR") throw erro(403, "Só o biomédico responsável pode fazer isso.");
       const a = mudar(+id, ["EM_CONFERENCIA"], "O atendimento não está aguardando conferência.");
       if (c.decisao === "DEVOLVER" && !(c.comentario || "").trim()) throw erro(400, "Explique o que precisa ser corrigido.");
       if (c.decisao === "LIBERAR") {
-        Object.assign(a, { status: "LIBERADO", conferido_em: agora(), conferido_por: eu().id, comentario_preceptor: c.comentario || null });
-        evento(a.id, "LIBERADO", c.comentario || "Laudo didático liberado");
+        Object.assign(a, { status: "LIBERADO", conferido_em: agora(), conferido_por: eu().id, comentario_supervisor: c.comentario || null });
+        evento(a.id, "LIBERADO", c.comentario || "Laudo liberado");
       } else {
-        Object.assign(a, { status: "EM_ANALISE", comentario_preceptor: c.comentario });
+        Object.assign(a, { status: "EM_ANALISE", comentario_supervisor: c.comentario });
         banco.atendimento_exames.filter(e => e.atendimento_id === a.id).forEach(e => { e.concluido = false; });
         evento(a.id, "DEVOLVIDO", c.comentario);
       }
@@ -268,7 +268,7 @@
     const barra = document.createElement("div");
     barra.style.cssText = "position:relative;z-index:50;background:#8A5A00;color:#fff;font:500 12.5px/1.4 Inter,system-ui,sans-serif;padding:6px 12px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center";
     barra.innerHTML = naEntrada
-      ? 'Demonstração · entre como <button data-demo="mariana.souza@aluno.ambar.edu.br">aluna</button> ou <button data-demo="helena.vasconcelos@ambar.edu.br">preceptora</button>'
+      ? 'Demonstração · entre como <button data-demo="mariana.souza@estagio.biosamplelabs.com.br">estagiária</button> ou <button data-demo="helena.vasconcelos@biosamplelabs.com.br">biomédica responsável</button>'
       : 'Demonstração · dados fictícios <button data-restaurar>Restaurar dados</button>';
     barra.querySelectorAll("button").forEach(b => { b.style.cssText = "border:0;background:#fff;color:#5C3C00;border-radius:6px;padding:3px 9px;font:inherit;font-weight:600;cursor:pointer"; });
     document.body.prepend(barra);

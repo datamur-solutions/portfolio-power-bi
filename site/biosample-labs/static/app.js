@@ -1,7 +1,7 @@
-// Lâmina · app do laboratório-escola.
+// BioSample Labs · app do laboratório de análises clínicas.
 // Navegação por #/rota. Cada tela é uma função que monta o HTML em #conteudo.
 
-const INSTITUICAO = "Faculdade Âmbar de Ciências da Saúde";
+const INSTITUICAO = "BioSample Labs · Unidade Centro";
 const estado = { eu: null, catalogo: null, estagio: null, exames: {} };
 const conteudo = document.getElementById("conteudo");
 
@@ -16,11 +16,11 @@ const NOME_STATUS = {
   SOLICITADO: "Aguardando coleta",
   COLETADO: "Na fila da bancada",
   EM_ANALISE: "Em análise",
-  EM_CONFERENCIA: "Com o preceptor",
+  EM_CONFERENCIA: "Em conferência",
   LIBERADO: "Laudo liberado",
 };
 
-const preceptor = () => estado.eu?.perfil === "PRECEPTOR";
+const supervisor = () => estado.eu?.perfil === "SUPERVISOR";
 const exameInfo = id => estado.exames[id];
 const corTubo = exame => estado.catalogo.tubos[exame.tubo]?.tampa || "#999";
 
@@ -79,7 +79,7 @@ function montarMoldura() {
     <a href="#/painel" data-rota="painel">${icone("painel")}Painel</a>
     <a href="#/pacientes" data-rota="pacientes">${icone("pacientes")}Recepção</a>
     <a href="#/atendimentos" data-rota="atendimentos">${icone("atendimentos")}Atendimentos</a>
-    ${preceptor() ? `<a href="#/conferencia" data-rota="conferencia">${icone("conferencia")}Conferência<span class="cont" id="cont-conferencia"></span></a>` : ""}
+    ${supervisor() ? `<a href="#/conferencia" data-rota="conferencia">${icone("conferencia")}Conferência<span class="cont" id="cont-conferencia"></span></a>` : ""}
     <h4>Setores</h4>${setores}
     <h4>Estudo</h4>
     <a href="#/biblioteca" data-rota="biblioteca">${icone("biblioteca")}Biblioteca</a>
@@ -87,7 +87,7 @@ function montarMoldura() {
 
   document.getElementById("quem").innerHTML = `
     <span class="avatar">${iniciais(eu.nome)}</span>
-    <div><b>${esc(eu.nome.split(" ")[0])}</b><small>${preceptor() ? "Preceptor" : esc(eu.turma || "Aluno")}</small></div>
+    <div><b>${esc(eu.nome.split(" ")[0])}</b><small>${supervisor() ? "Biomédico responsável" : esc(eu.faculdade || "Estagiário")}</small></div>
     <button title="Sair" id="sair">${icone("sair", 20)}</button>`;
   document.getElementById("sair").onclick = sair;
 
@@ -113,7 +113,7 @@ function montarPlantao() {
 
   let texto = `<span>Semana <b>${semana}</b> do estágio</span>`;
 
-  if (preceptor()) {
+  if (supervisor()) {
     texto += `<span>Exames da semana: <b>${daSemana.join(", ") || "não definidos"}</b></span>`;
   } else if (grupo) {
     const papel = eu?.papel === "PACIENTE" ? "PACIENTE" : "ANALISTA";
@@ -166,18 +166,18 @@ async function telaPainel() {
   conteudo.innerHTML = `
     <div class="cabeca">
       <div class="titulo"><span class="sobre">Painel do laboratório</span><h1>${saudacao}, ${esc(eu.nome.split(" ")[0])}.</h1>
-        <p>${preceptor() ? "Acompanhe a turma e confira os laudos que chegaram." : "Cadastre o paciente do dia, solicite os exames e leve as amostras até o laudo."}</p></div>
+        <p>${supervisor() ? "Acompanhe os estagiários e confira os laudos que chegaram." : "Cadastre o paciente do dia, solicite os exames e leve as amostras até o laudo."}</p></div>
       <button class="btn primario" data-novo>${icone("mais", 18)}Novo atendimento</button>
     </div>
 
     <div class="numeros">
       <div class="cartao numero"><span>Pacientes</span><b>${p.pacientes}</b><small>simulados pelos grupos</small></div>
       <div class="cartao numero"><span>Atendimentos</span><b>${p.atendimentos}</b><small>${p.em_andamento} em andamento</small></div>
-      <div class="cartao numero"><span>Laudos liberados</span><b>${p.laudos}</b><small>conferidos pelo preceptor</small></div>
-      <div class="cartao numero"><span>Com o preceptor</span><b>${p.aguardando_preceptor}</b><small>aguardando conferência</small></div>
+      <div class="cartao numero"><span>Laudos liberados</span><b>${p.laudos}</b><small>conferidos pelo biomédico responsável</small></div>
+      <div class="cartao numero"><span>Em conferência</span><b>${p.aguardando_supervisor}</b><small>aguardando o responsável</small></div>
     </div>
 
-    ${recado ? `<div class="recado"><b>Recado do preceptor</b>${esc(recado)}</div>` : ""}
+    ${recado ? `<div class="recado"><b>Recado do biomédico responsável</b>${esc(recado)}</div>` : ""}
 
     <div class="painel-grade">
       <div>
@@ -360,7 +360,7 @@ async function telaAtendimentos(params, titulo) {
 
   conteudo.innerHTML = `
     <div class="cabeca">
-      <div class="titulo"><span class="sobre">${titulo ? "Preceptor" : "Laboratório"}</span><h1>${titulo || "Atendimentos"}</h1>
+      <div class="titulo"><span class="sobre">${titulo ? "Biomédico responsável" : "Laboratório"}</span><h1>${titulo || "Atendimentos"}</h1>
         <p>${titulo ? "Laudos enviados pelos grupos esperando sua conferência." : "Cada atendimento é uma requisição: da recepção ao laudo."}</p></div>
       ${titulo ? "" : `<button class="btn primario" data-novo>${icone("mais", 18)}Novo atendimento</button>`}
     </div>
@@ -430,13 +430,13 @@ async function telaAtendimento(id) {
 
   const acoes = [];
   if (a.status === "SOLICITADO") acoes.push(`<button class="btn primario" data-acao="coleta">Registrar coleta</button>`);
-  if (a.status === "EM_ANALISE") acoes.push(`<button class="btn primario" data-acao="enviar" ${exames.every(e => e.concluido) ? "" : "disabled"}>Enviar ao preceptor</button>`);
-  if (a.status === "EM_CONFERENCIA" && preceptor()) acoes.push(`<a class="btn contorno" href="#/laudo/${a.id}">Prévia do laudo</a><button class="btn contorno" data-acao="devolver">Devolver</button><button class="btn primario" data-acao="liberar">Liberar laudo</button>`);
-  if (a.status === "EM_CONFERENCIA" && !preceptor()) acoes.push(`<a class="btn contorno" href="#/laudo/${a.id}">Ver prévia do laudo</a>`);
+  if (a.status === "EM_ANALISE") acoes.push(`<button class="btn primario" data-acao="enviar" ${exames.every(e => e.concluido) ? "" : "disabled"}>Enviar para conferência</button>`);
+  if (a.status === "EM_CONFERENCIA" && supervisor()) acoes.push(`<a class="btn contorno" href="#/laudo/${a.id}">Prévia do laudo</a><button class="btn contorno" data-acao="devolver">Devolver</button><button class="btn primario" data-acao="liberar">Liberar laudo</button>`);
+  if (a.status === "EM_CONFERENCIA" && !supervisor()) acoes.push(`<a class="btn contorno" href="#/laudo/${a.id}">Ver prévia do laudo</a>`);
   if (a.status === "LIBERADO") acoes.push(`<a class="btn ambar" href="#/laudo/${a.id}">${icone("imprimir", 18)}Abrir laudo</a>`);
 
-  const comentario = a.comentario_preceptor && a.status !== "LIBERADO"
-    ? `<div class="aviso info">Preceptor: ${esc(a.comentario_preceptor)}</div>` : "";
+  const comentario = a.comentario_supervisor && a.status !== "LIBERADO"
+    ? `<div class="aviso info">Biomédico responsável: ${esc(a.comentario_supervisor)}</div>` : "";
 
   conteudo.innerHTML = `
     <a href="#/atendimentos" class="nao-imprime" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--suave);font-weight:600;margin-bottom:8px">${icone("voltar", 18)}Atendimentos</a>
@@ -474,7 +474,7 @@ async function telaAtendimento(id) {
   conteudo.querySelectorAll("[data-acao]").forEach(b => b.onclick = () => {
     const acao = b.dataset.acao;
     if (acao === "coleta") executar(`/api/atendimentos/${id}/coleta`, {}, "Coleta registrada. Amostras na fila da bancada.");
-    if (acao === "enviar") executar(`/api/atendimentos/${id}/enviar`, {}, "Enviado para o preceptor.");
+    if (acao === "enviar") executar(`/api/atendimentos/${id}/enviar`, {}, "Enviado para conferência.");
     if (acao === "liberar") executar(`/api/atendimentos/${id}/conferencia`, { decisao: "LIBERAR" }, "Laudo liberado.");
     if (acao === "devolver") {
       const corpo = abrirFolha("Devolver para a bancada", `
@@ -664,13 +664,13 @@ async function telaLaudo(id) {
 
   conteudo.innerHTML = `
     <div class="cabeca nao-imprime">
-      <div class="titulo"><span class="sobre">${liberado ? "Laudo liberado" : "Prévia do laudo"}</span><h1>Laudo didático</h1></div>
+      <div class="titulo"><span class="sobre">${liberado ? "Laudo liberado" : "Prévia do laudo"}</span><h1>Laudo</h1></div>
       <div style="display:flex;gap:8px"><a class="btn contorno" href="#/atendimento/${id}">${icone("voltar", 18)}Voltar</a>${liberado ? `<button class="btn primario" onclick="print()">${icone("imprimir", 18)}Imprimir / PDF</button>` : ""}</div>
     </div>
-    ${liberado ? "" : `<div class="aviso info nao-imprime">O laudo só vale para impressão depois da conferência do preceptor.</div>`}
+    ${liberado ? "" : `<div class="aviso info nao-imprime">O laudo só vale para impressão depois da conferência do biomédico responsável.</div>`}
     <article class="laudo">
       <div class="timbre">
-        <div><h2>Laboratório-Escola de Análises Clínicas</h2><small>${INSTITUICAO} · ambiente de ensino</small></div>
+        <div><h2>Laboratório de Análises Clínicas</h2><small>${INSTITUICAO} · estágio supervisionado</small></div>
         <div style="text-align:right">${codigoBarras(a.protocolo, 120, 28)}<div class="mono" style="font-size:12px">${a.protocolo}</div></div>
       </div>
       <div class="dados">
@@ -682,9 +682,9 @@ async function telaLaudo(id) {
       ${secoes}
       <div class="assinaturas">
         <div>Analistas: ${a.analistas.map(esc).join(", ") || "—"}</div>
-        <div>Conferido por: ${liberado ? esc(a.conferido_por_nome) + " · " + dataHora(a.conferido_em) : "aguardando preceptor"}</div>
+        <div>Conferido por: ${liberado ? esc(a.conferido_por_nome) + " · " + dataHora(a.conferido_em) : "aguardando conferência"}</div>
       </div>
-      <div class="rodape"><span>Documento gerado na Lâmina para fins exclusivamente acadêmicos.</span><span>Sem validade clínica.</span></div>
+      <div class="rodape"><span>Documento gerado no BioSample Labs para fins de estágio.</span><span>Sem validade clínica.</span></div>
     </article>`;
 }
 
@@ -724,7 +724,7 @@ function telaBiblioteca() {
     .map(p => ({ setor: s.nome, exame: e.nome, nome: p.nome, ref: p.ref, unidade: p.unidade }))));
 
   conteudo.innerHTML = `
-    <div class="cabeca"><div class="titulo"><span class="sobre">Estudo</span><h1>Biblioteca</h1><p>Valores de referência didáticos (adulto) e o guia de tubos de coleta usado no laboratório-escola.</p></div></div>
+    <div class="cabeca"><div class="titulo"><span class="sobre">Estudo</span><h1>Biblioteca</h1><p>Valores de referência didáticos (adulto) e o guia de tubos de coleta usado no laboratório.</p></div></div>
     <div class="secao" style="margin-top:0"><h2>Qual tubo usar</h2></div>
     <div class="setores" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${tubos}</div>
     <div class="secao"><h2>Valores de referência</h2></div>
@@ -753,7 +753,7 @@ async function telaEstagio() {
 
   const cartaoGrupo = g => `
     <div class="cartao pad">
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2>${esc(g.nome)}</h2><small style="color:var(--apagado)">${esc(g.turma || "")}</small></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2>${esc(g.nome)}</h2><small style="color:var(--apagado)">${esc(g.faculdade || "")}</small></div>
       <ul style="list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px">${g.membros.map(m => `
         <li style="display:flex;align-items:center;gap:10px"><span class="avatar" style="width:32px;height:32px;font-size:12px;${m.papel === "PACIENTE" ? "background:#F3D6CF" : ""}">${iniciais(m.nome)}</span>${esc(m.nome)}
           <span class="status ${m.papel === "PACIENTE" ? "SOLICITADO" : "COLETADO"}" style="margin-left:auto">${m.papel === "PACIENTE" ? "paciente" : "analista"}</span></li>`).join("")}</ul>
@@ -762,13 +762,13 @@ async function telaEstagio() {
   conteudo.innerHTML = `
     <div class="cabeca"><div class="titulo"><span class="sobre">Estágio</span><h1>Semana ${e.semana}</h1>
       <p>O papel de paciente roda sozinho a cada semana. Ninguém precisa lembrar de quem é a vez.</p></div>
-      ${preceptor() ? "" : `<button class="btn primario" id="novo-grupo">${icone("mais", 18)}Montar grupo</button>`}</div>
-    ${preceptor() ? `
+      ${supervisor() ? "" : `<button class="btn primario" id="novo-grupo">${icone("mais", 18)}Montar grupo</button>`}</div>
+    ${supervisor() ? `
       <div class="cartao pad" style="margin-bottom:18px"><h2>Configurar a semana</h2>
         <form id="form-estagio" class="grade-campos" style="margin-top:14px">
           <div class="grade-campos duas">
             <label class="campo"><span>Início do estágio</span><input class="entrada" type="date" name="inicio" value="${e.inicio || ""}"></label>
-            <label class="campo"><span>Recado para a turma</span><input class="entrada" name="recado" value="${esc(e.recado || "")}" placeholder="Ex.: tragam jaleco e óculos na quinta"></label>
+            <label class="campo"><span>Recado para os estagiários</span><input class="entrada" name="recado" value="${esc(e.recado || "")}" placeholder="Ex.: tragam jaleco e óculos na quinta"></label>
           </div>
           <div class="campo"><span>Exames liberados nesta semana</span><div class="opcoes">${todosExames.map(x => `<label><input type="checkbox" name="exames_semana" value="${x.id}" ${e.exames_semana.includes(x.id) ? "checked" : ""}><span>${x.nome}</span></label>`).join("")}</div></div>
           <button class="btn primario" type="submit" style="justify-self:start">Salvar semana</button>
@@ -781,7 +781,7 @@ async function telaEstagio() {
     const form = new FormData(ev.target);
     estado.estagio = await api("/api/estagio", { method: "PUT", body: { inicio: form.get("inicio") || null, recado: form.get("recado"), exames_semana: form.getAll("exames_semana") } });
     montarPlantao();
-    toast("Semana atualizada para a turma.");
+    toast("Semana atualizada para os estagiários.");
     telaEstagio();
   });
 
@@ -789,7 +789,7 @@ async function telaEstagio() {
     const corpo = abrirFolha("Montar grupo", `
       <form class="grade-campos"><div id="msg-grupo"></div>
         <label class="campo"><span>Nome do grupo</span><input class="entrada" name="nome" placeholder="Grupo 3" required></label>
-        <label class="campo"><span>Turma</span><input class="entrada" name="turma" value="${esc(estado.eu.turma || "")}"></label>
+        <label class="campo"><span>Faculdade</span><input class="entrada" name="faculdade" value="${esc(estado.eu.faculdade || "")}"></label>
         <label class="campo"><span>E-mail dos colegas</span><textarea class="entrada" name="emails" placeholder="um por linha"></textarea><small>Eles precisam já ter conta confirmada.</small></label>
         <button class="btn primario bloco" type="submit">Criar grupo</button></form>`);
     corpo.querySelector("form").onsubmit = async ev => {
@@ -819,10 +819,10 @@ function telaMais() {
   conteudo.innerHTML = `
     <div class="cartao pad" style="display:flex;gap:14px;align-items:center;margin-bottom:18px">
       <span class="avatar" style="width:52px;height:52px;font-size:18px">${iniciais(eu.nome)}</span>
-      <div><b style="font-size:17px">${esc(eu.nome)}</b><div style="color:var(--suave);font-size:14px">${esc(eu.email)}</div><small style="color:var(--apagado)">${preceptor() ? "Preceptor" : esc(eu.turma || "Aluno")}</small></div>
+      <div><b style="font-size:17px">${esc(eu.nome)}</b><div style="color:var(--suave);font-size:14px">${esc(eu.email)}</div><small style="color:var(--apagado)">${supervisor() ? "Biomédico responsável" : esc(eu.faculdade || "Estagiário")}</small></div>
     </div>
     <div class="lista">
-      ${preceptor() ? link("#/conferencia", icone("conferencia"), "Conferência de laudos") : ""}
+      ${supervisor() ? link("#/conferencia", icone("conferencia"), "Conferência de laudos") : ""}
       ${link("#/estagio", icone("estagio"), "Estágio e grupos")}
       ${link("#/biblioteca", icone("biblioteca"), "Biblioteca")}
     </div>
@@ -868,7 +868,7 @@ async function rotear() {
     conteudo.innerHTML = `<div class="cartao vazio"><h3>Não deu para abrir esta tela</h3>${esc(erro.message)}<br><a class="btn contorno" href="#/painel">Voltar ao painel</a></div>`;
   }
 
-  if (preceptor()) {
+  if (supervisor()) {
     const fila = await api("/api/atendimentos?status=EM_CONFERENCIA").catch(() => []);
     const cont = document.getElementById("cont-conferencia");
     if (cont) cont.textContent = fila.length || "";
