@@ -204,6 +204,16 @@
   dialog.lb .nav-lb { position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: none; background: rgba(255,255,255,.92); font-size: 22px; cursor: pointer; }
   dialog.lb .prev { left: 18px; } dialog.lb .next { right: 18px; }
   dialog.det { max-width: 860px; }
+  dialog.vd video { width: 100%; border-radius: 12px; background: #000; box-shadow: 0 40px 80px -20px rgba(0,0,0,.7); display: block; }
+  dialog.vd p { color: #DCE6F7; text-align: center; margin: 14px 0 0; font: 600 15px Montserrat, sans-serif; }
+  .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 76px; height: 76px; border-radius: 50%; border: none; cursor: pointer;
+          background: rgba(255,255,255,.95); box-shadow: 0 0 0 10px rgba(255,255,255,.22), 0 18px 40px -10px rgba(0,0,0,.6); display: grid; place-items: center; transition: transform .2s; }
+  .play svg { width: 28px; height: 28px; margin-left: 4px; color: var(--royal); }
+  .play:hover { transform: translate(-50%,-50%) scale(1.07); }
+  .vposter { position: relative; cursor: pointer; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.12); }
+  .vposter img { width: 100%; display: block; }
+  .vposter .tag { position: absolute; left: 14px; bottom: 14px; background: rgba(6,19,43,.85); color: #fff; font: 600 13px Montserrat, sans-serif; padding: 8px 12px; border-radius: 8px; }
+  .feature .vbox { display: flex; align-items: center; padding: 40px 40px 40px 0; }
   dialog.det .box { background: #fff; border-radius: 22px; padding: 36px 40px 38px; color: var(--text); }
   dialog.det h3 { font-size: 30px; margin: 8px 0 12px; }
   dialog.det table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 18px 0 6px; }
@@ -224,7 +234,7 @@
     .float.f1 { left: 8px; bottom: -24px; } .float.f2 { right: 8px; top: -26px; }
     .info { padding: 28px 24px 30px; }
     .feature .txt { padding: 38px 26px; }
-    .feature .shots { min-height: 300px; }
+    .feature .vbox { padding: 0 20px 26px; }
     .dl .row { grid-template-columns: 44px 1fr; }
     .dl .row .btn { grid-column: 1 / -1; }
     section.block { padding: 70px 0; }
@@ -336,13 +346,17 @@
         </ul>
         <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>SQL analítico</span><span>Docker</span><span>JavaScript</span></div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
-          <a class="btn blue" href="https://datamur-solutions.github.io/central-campanhas/" target="_blank" rel="noopener">Abrir a demonstração</a>
+          <button class="btn blue" data-video="assets/videos/central-campanhas-demo.mp4" data-title="Central de Campanhas · demonstração em vídeo">▶ Assistir ao vídeo</button>
+          <a class="btn ghost-light" href="https://datamur-solutions.github.io/central-campanhas/" target="_blank" rel="noopener">Testar a demonstração</a>
           <a class="btn ghost-light" href="https://github.com/datamur-solutions/central-campanhas" target="_blank" rel="noopener">Código no GitHub</a>
         </div>
       </div>
-      <div class="shots" aria-hidden="true">
-        <img src="assets/central-portal-interno.png" alt="">
-        <img src="assets/central-portal-eps.png" alt="">
+      <div class="vbox">
+        <div class="vposter" data-video="assets/videos/central-campanhas-demo.mp4" data-title="Central de Campanhas · demonstração em vídeo" role="button" tabindex="0" aria-label="Assistir ao vídeo da Central de Campanhas">
+          <img src="assets/videos/central-campanhas-demo-capa.jpg" alt="Tela da Central de Campanhas">
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <span class="tag">▶ Vídeo legendado · 1 min</span>
+        </div>
       </div>
     </div>
   </div>
@@ -404,6 +418,7 @@
 </footer>
 
 <dialog class="lb" id="lb"><button class="x" aria-label="Fechar">×</button><button class="nav-lb prev" aria-label="Anterior">‹</button><button class="nav-lb next" aria-label="Próxima">›</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
+<dialog class="lb vd" id="vd"><button class="x" aria-label="Fechar">×</button><video controls playsinline preload="none"></video><p></p></dialog>
 <dialog class="det" id="det"><button class="x" aria-label="Fechar">×</button><div class="box"></div></dialog>
 
 <script>
@@ -461,7 +476,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&
 document.getElementById("projects").innerHTML = PROJETOS.map((p, i) => `
   <article class="proj" id="p-${p.id}">
     <div class="gal">
-      <div class="main" data-p="${i}" data-i="0"><img src="${p.telas[0][0]}" alt="${esc(p.telas[0][1])} · ${esc(p.titulo)}" loading="lazy"><span class="zoom">Ampliar</span></div>
+      <div class="main" data-p="${i}" data-i="0"><img src="${p.telas[0][0]}" alt="${esc(p.telas[0][1])} · ${esc(p.titulo)}" loading="lazy">${p.video ? `<span class="play" data-video="${p.video}" data-title="${esc(p.titulo)} · vídeo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>` : ""}<span class="zoom">Ampliar</span></div>
       ${p.telas.length > 1 ? `<div class="thumbs">${p.telas.map((t, k) => `<button class="${k ? "" : "on"}" data-p="${i}" data-i="${k}" aria-label="${esc(t[1])}"><img src="${t[0]}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
     </div>
     <div class="info">
@@ -473,6 +488,7 @@ document.getElementById("projects").innerHTML = PROJETOS.map((p, i) => `
       <div class="chips">${p.chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>
       <div class="actions">
         <a class="btn blue small" href="${p.zip}" download>Baixar PBIP · ${p.tam}</a>
+        ${p.video ? `<button class="btn outline small" data-video="${p.video}" data-title="${esc(p.titulo)} · vídeo">▶ Vídeo</button>` : ""}
         <button class="btn outline small" data-det="${i}">Ver análises</button>
         <a class="btn outline small" href="${GH + p.pasta}" target="_blank" rel="noopener">Código</a>
       </div>
@@ -504,6 +520,12 @@ document.querySelectorAll("[data-det]").forEach(b => b.addEventListener("click",
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a class="btn blue" href="${p.zip}" download>Baixar PBIP · ${p.tam}</a><a class="btn outline" href="${GH + p.pasta}" target="_blank" rel="noopener">Ver no GitHub</a></div>`;
   det.showModal();
 }));
+// vídeos
+const vd = document.getElementById("vd"), vv = vd.querySelector("video");
+document.addEventListener("click", e => { const t = e.target.closest("[data-video]"); if (!t) return; e.preventDefault(); e.stopPropagation();
+  vv.src = t.dataset.video; vd.querySelector("p").textContent = t.dataset.title || ""; vd.showModal(); vv.play().catch(() => {}); }, true);
+document.querySelectorAll(".vposter").forEach(v => v.addEventListener("keydown", e => { if (e.key === "Enter") v.click(); }));
+vd.addEventListener("close", () => vv.pause());
 document.querySelectorAll("dialog").forEach(d => { d.querySelector(".x").onclick = () => d.close(); d.addEventListener("click", e => { if (e.target === d) d.close(); }); });
 
 // carrossel do topo: primeira tela de cada projeto + Central de Campanhas
