@@ -61,6 +61,11 @@
   .nav nav { display: flex; gap: 26px; margin-left: auto; }
   .nav nav a { text-decoration: none; color: #C9D6EE; font: 500 14.5px Montserrat, sans-serif; }
   .nav nav a:hover { color: #fff; }
+  .nav .menu { display: none; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: transparent; padding: 0; place-content: center; gap: 5px; cursor: pointer; flex: none; }
+  .nav .menu span { display: block; width: 18px; height: 2px; border-radius: 2px; background: #fff; transition: transform .2s, opacity .2s; }
+  header.nav.open .menu span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  header.nav.open .menu span:nth-child(2) { opacity: 0; }
+  header.nav.open .menu span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
   /* ---------- hero ---------- */
   .hero { position: relative; overflow: hidden; color: #DCE6F7; padding: 150px 0 110px;
@@ -234,6 +239,12 @@
 
   @media (max-width: 960px) {
     .nav nav { display: none; }
+    .nav .menu { display: grid; }
+    .nav .btn.small { margin-left: auto; }
+    header.nav.open { background: rgba(6, 19, 43, .98); }
+    header.nav.open nav { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 4px 24px 18px; background: rgba(6, 19, 43, .98); box-shadow: 0 18px 30px -18px rgba(0,0,0,.6); }
+    header.nav.open nav a { padding: 15px 0; font-size: 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    header.nav.open nav a:last-child { border-bottom: 0; }
     .hero { padding: 120px 0 80px; }
     .hero .kicker { font-size: 11px; letter-spacing: .14em; }
     .nav .wrap { gap: 12px; } .nav .logo img { height: 34px; }
@@ -249,6 +260,57 @@
     section.block { padding: 70px 0; }
     dialog.det .box { padding: 26px 22px; }
     dialog.det td:first-child { white-space: normal; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 18px; }
+    .nav .wrap { height: 64px; gap: 10px; } .nav .logo img { height: 30px; }
+    .nav .btn.small { padding: 9px 12px; font-size: 12.5px; }
+    header.nav.open nav { padding: 4px 18px 16px; }
+    .hero { padding: 96px 0 56px; }
+    .hero .wrap { gap: 44px; }
+    .hero h1 { font-size: 37px; margin: 16px 0 16px; }
+    .hero p.lead { font-size: 16.5px; margin-bottom: 24px; }
+    .hero .ctas .btn { flex: 1 1 100%; }
+    .hero .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+    .hero .proof b { font-size: 26px; }
+    .hero .proof span { font-size: 12px; line-height: 1.3; display: block; margin-top: 4px; }
+    .float { padding: 9px 12px; gap: 9px; border-radius: 12px; }
+    .float b { font-size: 15px; } .float span { font-size: 11px; }
+    .float i { width: 30px; height: 30px; border-radius: 8px; } .float i svg { width: 16px; height: 16px; }
+    .tools .wrap { gap: 8px 18px; padding-top: 16px; padding-bottom: 16px; }
+    .tools span { font-size: 12px; }
+    .tools span.lbl { flex-basis: 100%; text-align: center; }
+    section.block { padding: 52px 0; }
+    .head { margin-bottom: 28px; }
+    .head h2 { font-size: 28px; margin: 12px 0 10px; }
+    .head p { font-size: 16px; }
+    .kicker { font-size: 11px; letter-spacing: .14em; line-height: 1.35; }
+    .services, .steps { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .svc { padding: 18px 16px; }
+    .svc .ic { width: 40px; height: 40px; border-radius: 11px; margin-bottom: 12px; }
+    .svc .ic svg { width: 20px; height: 20px; }
+    .svc h3 { font-size: 15px; line-height: 1.25; margin-bottom: 6px; }
+    .svc p { font-size: 13.5px; line-height: 1.45; }
+    .step { padding: 18px 16px; }
+    .step h4 { font-size: 15.5px; }
+    .step p { font-size: 13.5px; line-height: 1.45; }
+    .proj { border-radius: 18px; }
+    .info { padding: 22px 18px 24px; gap: 12px; }
+    .info h3 { font-size: 23px; }
+    .nums div { padding: 10px 12px; }
+    .nums b { font-size: 18px; }
+    .nums span { font-size: 12px; }
+    .info .actions .btn, .feature .txt .btn { flex: 1 1 100%; }
+    .feature { border-radius: 20px; }
+    .feature .txt { padding: 28px 20px 22px; gap: 14px; }
+    .feature h3 { font-size: 29px; }
+    .feature .vbox { padding: 0 14px 18px; }
+    .dl .row { grid-template-columns: 40px 1fr auto; gap: 12px; padding: 16px; }
+    .dl .row .ic { width: 40px; height: 40px; font-size: 11px; }
+    .dl .row > span { display: none; }
+    .dl .row .btn { grid-column: auto; }
+    .dl .row b { font-size: 14.5px; line-height: 1.3; }
+    .dl .row span { font-size: 13px; }
   }
   @media (min-width: 961px) and (max-width: 1180px) { .services { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: repeat(2, 1fr); } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
@@ -268,6 +330,7 @@
       <a href="#downloads">Downloads</a>
     </nav>
     <a class="btn blue small" href="#contato">Solicitar proposta</a>
+    <button class="menu" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -625,6 +688,10 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => g
 // menu sólido ao rolar
 const nav = document.getElementById("nav");
 addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 40), { passive: true });
+const menu = nav.querySelector(".menu");
+const fecharMenu = () => { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); };
+menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(nav.classList.toggle("open"))));
+nav.querySelectorAll("nav a").forEach(a => a.addEventListener("click", fecharMenu));
 </script>
 </body>
 </html>
