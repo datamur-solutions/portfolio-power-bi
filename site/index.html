@@ -277,7 +277,7 @@
       <div class="ctas">
         <a class="btn blue" href="#portfolio">Ver portfólio
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-        <button class="btn ghost-light" data-video="assets/videos/central-campanhas-demo.mp4" data-title="Central de Campanhas · robô de apuração em ação">▶ Ver o robô em ação</button>
+        <button class="btn ghost-light" data-video="assets/videos/robo-apuracao-demo.mp4" data-title="Robô de apuração · antes e depois">▶ Ver o robô em ação</button>
       </div>
       <div class="proof">
         <div><b>5</b><span>projetos no portfólio</span></div>
@@ -346,6 +346,7 @@
         <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>SQL analítico</span><span>Docker</span><span>JavaScript</span></div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
           <button class="btn blue" data-video="assets/videos/central-campanhas-demo.mp4" data-title="Central de Campanhas · demonstração em vídeo">▶ Assistir ao vídeo</button>
+          <button class="btn blue" data-video="assets/videos/robo-apuracao-demo.mp4" data-title="Robô de apuração · antes e depois">▶ Robô: antes × depois</button>
           <a class="btn ghost-light" href="https://datamur-solutions.github.io/central-campanhas/" target="_blank" rel="noopener">Testar a demonstração</a>
           <a class="btn ghost-light" href="https://github.com/datamur-solutions/central-campanhas" target="_blank" rel="noopener">Código no GitHub</a>
         </div>
@@ -465,7 +466,7 @@ const PROJETOS = [
   }
 ];
 const CENTRAL = {
-  titulo: "Central de Campanhas", video: "assets/videos/central-campanhas-demo.mp4",
+  titulo: "Central de Campanhas", video: "assets/videos/central-campanhas-demo.mp4", video2: ["assets/videos/robo-apuracao-demo.mp4", "Robô: antes × depois"],
   telas: [
     ["assets/telas/central/03-apuracao-robo.jpg", "Dashboard de apuração: números calculados pelo robô"],
     ["assets/telas/central/04-funil.jpg", "Funil por campanha e por parceira"],
@@ -521,7 +522,8 @@ document.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("cli
 const lb = document.getElementById("lb"); let cur = [0, 0];
 function show() { const p = GAL[cur[0]], t = p.telas[cur[1]]; lb.querySelector("img").src = t[0];
   lb.querySelector("figcaption").innerHTML = `<span>${esc(p.titulo)} · ${esc(t[1])} <small style="opacity:.6">(${cur[1] + 1}/${p.telas.length})</small></span>` +
-    (p.video ? `<button class="btn blue" data-video="${p.video}" data-title="${esc(p.titulo)} · vídeo">▶ Ver o vídeo</button>` : "");
+    (p.video ? `<button class="btn blue" data-video="${p.video}" data-title="${esc(p.titulo)} · vídeo">▶ Ver o vídeo</button>` : "") +
+    (p.video2 ? `<button class="btn blue" data-video="${p.video2[0]}" data-title="${esc(p.video2[1])}">▶ ${esc(p.video2[1])}</button>` : "");
   lb.querySelectorAll(".nav-lb").forEach(n => n.style.display = p.telas.length > 1 ? "" : "none"); }
 document.querySelectorAll(".gal .main").forEach(m => m.addEventListener("click", () => { cur = [+m.dataset.p, +m.dataset.i]; show(); lb.showModal(); }));
 lb.querySelector(".prev").onclick = () => { const n = GAL[cur[0]].telas.length; cur[1] = (cur[1] - 1 + n) % n; show(); };
