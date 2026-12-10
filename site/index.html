@@ -223,6 +223,10 @@
   .feature.biosample .kicker { color: #7FD1C4; }
   .feature.biosample .btn.blue { background: #1D8A7E; }
   .feature.biosample .btn.blue:hover { background: #167468; }
+  .feature.folio { background: radial-gradient(600px 400px at 100% 0%, rgba(23,153,110,.45), transparent 60%), linear-gradient(150deg, #0A1F18, #0E3226); }
+  .feature.folio .kicker { color: #7FDDB6; }
+  .feature.folio .btn.blue { background: #12805C; }
+  .feature.folio .btn.blue:hover { background: #0B6A4B; }
   .feature .vbox { display: flex; align-items: center; padding: 40px 40px 40px 0; }
   .feature .vbox .gal { background: transparent; padding: 0; width: 100%; }
   .gal .main .tag { position: absolute; left: 12px; bottom: 12px; background: rgba(6,19,43,.85); color: #fff; font: 600 12.5px Montserrat, sans-serif; padding: 7px 11px; border-radius: 8px; }
@@ -326,6 +330,7 @@
       <a href="#portfolio">Portfólio</a>
       <a href="#central">Central de Campanhas</a>
       <a href="#biosample">Ficha de cadastro</a>
+      <a href="#folio">Painel contábil</a>
       <a href="#como-trabalho">Como trabalho</a>
       <a href="#downloads">Downloads</a>
     </nav>
@@ -459,6 +464,26 @@
         </div>
       </div>
       <div class="vbox"><div class="gal dark" id="gal-biosample"></div></div>
+    </div>
+    <div class="feature folio" id="folio" style="margin-top:28px">
+      <div class="txt">
+        <span class="kicker">Fólio Contabilidade · escritório contábil</span>
+        <h3>Painel e robôs do escritório</h3>
+        <p>Central para escritório de contabilidade que substitui o Power BI sem licença por usuário: o sócio vê entregas, atrasos, horas economizadas e honorários; cada contador vê só a própria carteira. Atualiza de hora em hora, em domínio próprio.</p>
+        <ul class="gains">
+          <li>Robô com IA lê as notas, boletos e guias que os clientes mandam por e-mail e já identifica empresa, tipo e valor.</li>
+          <li>Rotina diária gera as obrigações do mês, cobra documento faltando e avisa certificado digital vencendo.</li>
+          <li>Visão do sócio com entregas no prazo, empresas que pedem atenção e próximos vencimentos.</li>
+          <li>Modo escuro, funciona no celular e cada perfil vê só o que precisa.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>JavaScript</span><span>IA (Claude)</span><span>Render</span></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn blue" data-video="assets/videos/folio-demo.mp4" data-title="Painel contábil · Fólio · vídeo">▶ Assistir ao vídeo</button>
+          <a class="btn ghost-light" href="folio/" target="_blank" rel="noopener">Testar a demonstração</a>
+          <a class="btn ghost-light" href="#contato">Quero um painel assim</a>
+        </div>
+      </div>
+      <div class="vbox"><div class="gal dark" id="gal-folio"></div></div>
     </div>
     <h3 class="subhead">Painéis de Power BI</h3>
     <div class="projects" id="projects"></div>
@@ -604,7 +629,22 @@ const BIOSAMPLE = {
     ["assets/telas/biosample-labs/09-entrar.jpg", "Login com confirmação de e-mail"]
   ]
 };
-const GAL = [...PROJETOS, CENTRAL, BIOSAMPLE], IC = PROJETOS.length;
+const FOLIO = {
+  titulo: "Painel contábil · Fólio", video: "assets/videos/folio-demo.mp4",
+  telas: [
+    ["assets/telas/folio/00-celular.jpg", "No celular: visão do sócio e fila de documentos"],
+    ["assets/telas/folio/01-visao.jpg", "Visão do sócio: entregas no prazo e documentos lidos pela IA"],
+    ["assets/telas/folio/02-escuro.jpg", "Modo escuro"],
+    ["assets/telas/folio/03-atencao.jpg", "Empresas que pedem atenção e próximos vencimentos"],
+    ["assets/telas/folio/04-obrigacoes.jpg", "Obrigações do mês por setor e responsável"],
+    ["assets/telas/folio/05-documento-ia.jpg", "Documento lido pela IA: tipo, valor e empresa"],
+    ["assets/telas/folio/06-ficha.jpg", "Ficha da empresa com pendências e certificado"],
+    ["assets/telas/folio/07-robos.jpg", "Robôs: execuções, itens e horas poupadas"],
+    ["assets/telas/folio/08-equipe.jpg", "Produtividade da equipe"],
+    ["assets/telas/folio/09-entrar.jpg", "Login do escritório"]
+  ]
+};
+const GAL = [...PROJETOS, CENTRAL, BIOSAMPLE, FOLIO], IC = PROJETOS.length;
 const GH = "https://github.com/datamur-solutions/portfolio-power-bi/tree/main/projetos/";
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -638,6 +678,9 @@ document.getElementById("gal-central").innerHTML = `
 document.getElementById("gal-biosample").innerHTML = `
   <div class="main" data-p="${IC + 1}" data-i="0"><img src="${BIOSAMPLE.telas[0][0]}" alt="${esc(BIOSAMPLE.telas[0][1])}" loading="lazy"><span class="tag">${BIOSAMPLE.telas.length} telas · vídeo legendado</span><span class="zoom">Ampliar</span></div>
   <div class="thumbs">${BIOSAMPLE.telas.map((t, k) => `<button class="${k ? "" : "on"}" data-p="${IC + 1}" data-i="${k}" aria-label="${esc(t[1])}"><img src="${t[0]}" alt="" loading="lazy"></button>`).join("")}</div>`;
+document.getElementById("gal-folio").innerHTML = `
+  <div class="main" data-p="${IC + 2}" data-i="0"><img src="${FOLIO.telas[0][0]}" alt="${esc(FOLIO.telas[0][1])}" loading="lazy"><span class="tag">${FOLIO.telas.length} telas · vídeo legendado</span><span class="zoom">Ampliar</span></div>
+  <div class="thumbs">${FOLIO.telas.map((t, k) => `<button class="${k ? "" : "on"}" data-p="${IC + 2}" data-i="${k}" aria-label="${esc(t[1])}"><img src="${t[0]}" alt="" loading="lazy"></button>`).join("")}</div>`;
 
 // troca de miniatura
 document.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("click", () => {

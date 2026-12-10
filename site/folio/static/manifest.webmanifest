@@ -1,0 +1,15 @@
+{
+ "name": "Fólio",
+ "short_name": "Fólio",
+ "start_url": "../app.html",
+ "display": "standalone",
+ "background_color": "#0E1411",
+ "theme_color": "#1F5C45",
+ "icons": [
+  {
+   "src": "icone.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · Fólio</title>
+  <link rel="icon" href="static/icone.svg">
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/estilo.css">
+</head>
+<body>
+  <main class="entrada">
+    <section class="entrada-arte">
+      <div class="marca" id="marca"></div>
+      <div>
+        <h1>O escritório inteiro, <b>conferido</b> de hora em hora.</h1>
+        <p>Prazos, documentos dos clientes e robôs trabalhando sozinhos. Você abre e já sabe onde agir.</p>
+      </div>
+      <div class="entrada-numeros">
+        <div><b>64</b><span>empresas atendidas</span></div>
+        <div><b>2</b><span>robôs lendo e cobrando</span></div>
+        <div><b>24</b><span>atualizações por dia</span></div>
+      </div>
+    </section>
+
+    <section class="entrada-form">
+      <form class="form-caixa" id="form">
+        <h2>Entrar</h2>
+        <p class="sub">Use o e-mail do escritório.</p>
+        <div id="perfis"></div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="botao primario" type="submit">Entrar no painel</button>
+        <div class="erro-form" id="erro" role="alert"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>window.PAGINA = { entrar: "entrar.html", app: "app.html" };</script>
+  <script src="static/demo-api.js"></script>
+  <script src="static/comum.js"></script>
+  <script src="static/entrar.js"></script>
+</body>
+</html>
